@@ -1,6 +1,11 @@
 package ba.unze.ptf.invotime.util;
 
 import ba.unze.ptf.invotime.model.Korisnik;
+import ba.unze.ptf.invotime.security.AuthorizationService;
+import ba.unze.ptf.invotime.security.Permisija;
+import ba.unze.ptf.invotime.security.Uloga;
+
+import java.util.Optional;
 
 public final class SessionManager {
 
@@ -41,5 +46,20 @@ public final class SessionManager {
             return false;
         }
         return prijavljeniKorisnik.getUlogaNaziv().equalsIgnoreCase(trazenaUloga.trim());
+    }
+
+    public Optional<Uloga> getUloga() {
+        if (!jePrijavljen()) {
+            return Optional.empty();
+        }
+        return Uloga.fromNaziv(prijavljeniKorisnik.getUlogaNaziv());
+    }
+
+    public boolean imaUlogu(Uloga uloga) {
+        return uloga != null && getUloga().map(u -> u == uloga).orElse(false);
+    }
+
+    public boolean imaPermisiju(Permisija permisija) {
+        return new AuthorizationService(this).imaPermisiju(permisija);
     }
 }
