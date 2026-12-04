@@ -35,7 +35,7 @@
     -fx-background-color: transparent;
     -fx-text-fill: #cbd5e1;
     -fx-alignment: center-left;
-    -fx-padding: 10 14 10 14;
+    -fx-padding: 6 12 6 12;
     -fx-background-radius: 6;
     -fx-cursor: hand;
 }
@@ -51,9 +51,32 @@
     -fx-font-weight: bold;
 }
 
-.meni-verzija {
+.meni-scroll,
+.meni-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.meni-sekcija-naslov {
     -fx-text-fill: #64748b;
     -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 0 3 12;
+}
+
+.meni-korisnik {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 12px;
+}
+
+.meni-dugme.odjava {
+    -fx-border-color: #475569;
+    -fx-border-radius: 6;
+}
+
+.meni-dugme.odjava:hover {
+    -fx-background-color: #b91c1c;
+    -fx-border-color: #b91c1c;
 }
 
 /* Zaglavlje i sadrzaj */
@@ -111,4 +134,26 @@
 
 .grafikoni {
     -fx-min-height: 220;
+}
+
+.meni-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+}
+
+.meni-scroll .scroll-bar .thumb {
+    -fx-background-color: #475569;
+    -fx-background-radius: 4;
+}
+
+.meni-scroll .scroll-bar .increment-button,
+.meni-scroll .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+}
+
+.meni-scroll .scroll-bar .increment-arrow,
+.meni-scroll .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
 }

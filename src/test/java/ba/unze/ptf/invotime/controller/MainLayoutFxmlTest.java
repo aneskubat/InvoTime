@@ -55,6 +55,21 @@ class MainLayoutFxmlTest {
     }
 
     @Test
+    void layoutImaPodatkeOKorisnikuIOdjavu() {
+        Set<String> fxIds = fxIdovi();
+        assertTrue(fxIds.contains("korisnikInfo"), "Nedostaje fx:id=korisnikInfo");
+        assertTrue(fxIds.contains("btnOdjava"), "Nedostaje fx:id=btnOdjava");
+    }
+
+    @Test
+    void meniImaSekcijeKaoAnesovRbacMeni() {
+        Set<String> fxIds = fxIdovi();
+        assertTrue(fxIds.contains("sekcijaMojProfil"));
+        assertTrue(fxIds.contains("sekcijaFakturisanje"));
+        assertTrue(fxIds.contains("sekcijaAdministracija"));
+    }
+
+    @Test
     void bocniMeniImaDugmeZaSvakiEkran() {
         Set<String> userData = new HashSet<>();
         NodeList dugmad = fxml.getElementsByTagName("Button");
