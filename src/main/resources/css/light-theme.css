@@ -1,0 +1,114 @@
+/* InvoTime - svijetla tema (INV-10). Tamnu temu i prekidac dodaje INV-24. */
+
+.glavni-layout {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #f4f6f9;
+}
+
+/* Bocni meni */
+.bocni-meni {
+    -fx-background-color: #1e293b;
+}
+
+.meni-logo {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.meni-firma {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+.meni-separator {
+    -fx-padding: 10 0 10 0;
+}
+
+.meni-separator .line {
+    -fx-border-color: #334155;
+    -fx-border-width: 1 0 0 0;
+}
+
+.meni-dugme {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-alignment: center-left;
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.meni-dugme:hover {
+    -fx-background-color: #334155;
+    -fx-text-fill: #ffffff;
+}
+
+.meni-dugme.aktivan {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.meni-verzija {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+}
+
+/* Zaglavlje i sadrzaj */
+.zaglavlje {
+    -fx-background-color: #ffffff;
+    -fx-padding: 18 28 18 28;
+    -fx-border-color: transparent transparent #e2e8f0 transparent;
+}
+
+.naslov-ekrana {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.sadrzaj {
+    -fx-padding: 24 28 24 28;
+}
+
+.poruka-u-izradi {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 15px;
+}
+
+/* Dashboard */
+.dashboard-naslov {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.dashboard-podnaslov {
+    -fx-text-fill: #475569;
+}
+
+.kartica {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 10;
+    -fx-padding: 16 18 16 18;
+    -fx-spacing: 6;
+}
+
+.kartica-naslov {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+}
+
+.kartica-vrijednost {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.grafikoni {
+    -fx-min-height: 220;
+}

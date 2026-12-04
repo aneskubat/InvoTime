@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ba.unze.ptf.invotime.controller.MainLayoutController"
+            stylesheets="@../css/light-theme.css" styleClass="glavni-layout">
+
+    <left>
+        <VBox fx:id="meni" styleClass="bocni-meni" spacing="4.0" prefWidth="230.0">
+            <padding>
+                <Insets top="20.0" right="12.0" bottom="16.0" left="12.0"/>
+            </padding>
+
+            <Label text="InvoTime" styleClass="meni-logo"/>
+            <Label text="M. S. COMPANY d.o.o. Zenica" styleClass="meni-firma"/>
+            <Separator styleClass="meni-separator"/>
+
+            <Button text="Dashboard" userData="DASHBOARD" onAction="#onMeniKlik"
+                    styleClass="meni-dugme" maxWidth="Infinity"/>
+            <Button text="Zaposlenici" userData="ZAPOSLENICI" onAction="#onMeniKlik"
+                    styleClass="meni-dugme" maxWidth="Infinity"/>
+            <Button text="Klijenti" userData="KLIJENTI" onAction="#onMeniKlik"
+                    styleClass="meni-dugme" maxWidth="Infinity"/>
+            <Button text="Artikli i usluge" userData="ARTIKLI" onAction="#onMeniKlik"
+                    styleClass="meni-dugme" maxWidth="Infinity"/>
+            <Button text="Fakture" userData="FAKTURE" onAction="#onMeniKlik"
+                    styleClass="meni-dugme" maxWidth="Infinity"/>
+            <Button text="Radno vrijeme" userData="RADNO_VRIJEME" onAction="#onMeniKlik"
+                    styleClass="meni-dugme" maxWidth="Infinity"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="v1.0.0" styleClass="meni-verzija"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox>
+            <HBox styleClass="zaglavlje">
+                <Label fx:id="naslovEkrana" styleClass="naslov-ekrana"/>
+            </HBox>
+            <StackPane fx:id="sadrzaj" styleClass="sadrzaj" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </center>
+</BorderPane>
