@@ -1,5 +1,5 @@
 package ba.unze.ptf.invotime.controller;
-
+import javafx.scene.layout.BorderPane;
 import ba.unze.ptf.invotime.model.Korisnik;
 import ba.unze.ptf.invotime.security.Permisija;
 import ba.unze.ptf.invotime.security.UiAccessControl;
@@ -12,6 +12,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.scene.layout.BorderPane;
 
 import java.io.IOException;
 
@@ -101,9 +102,37 @@ public class MainViewController {
         otvoriModulUzProvjeru(Permisija.UPRAVLJANJE_VLASTITIM_POSTAVKAMA, "Korisničke postavke");
     }
 
-    @FXML private void handleKlijenti() {
-        otvoriModulUzProvjeru(Permisija.UPRAVLJANJE_KLIJENTIMA, "Upravljanje klijentima");
+
+    @FXML
+    private void handleKlijenti() {
+
+        UiAccessControl.izvrsiUzProvjeru(
+                Permisija.UPRAVLJANJE_KLIJENTIMA,
+                () -> {
+                    try {
+                        FXMLLoader loader = new FXMLLoader(
+                                getClass().getResource("/view/klijenti.fxml")
+                        );
+
+                        Parent klijentiView = loader.load();
+
+                        BorderPane root = (BorderPane)
+                                btnKlijenti.getScene().getRoot();
+
+                        root.setCenter(klijentiView);
+
+                    } catch (Exception e) {
+                        e.printStackTrace();
+
+                        lblStatusModula.setText(
+                                "Greška pri otvaranju klijenata: "
+                                        + e.getMessage()
+                        );
+                    }
+                }
+        );
     }
+
 
     @FXML private void handleArtikli() {
         otvoriModulUzProvjeru(Permisija.UPRAVLJANJE_ARTIKLIMA, "Upravljanje artiklima i uslugama");
@@ -141,12 +170,34 @@ public class MainViewController {
         otvoriModulUzProvjeru(Permisija.PREGLED_AUDIT_LOGA, "Audit log");
     }
 
-    private void otvoriModulUzProvjeru(Permisija permisija, String nazivModula) {
-        UiAccessControl.izvrsiUzProvjeru(permisija, () ->
-                lblStatusModula.setText("Pristup odobren za modul: " + nazivModula)
+    @FXML private void otvoriModulUzProvjeru(
+            Permisija permisija, String nazivModula) {
+
+        UiAccessControl.izvrsiUzProvjeru(
+                permisija,
+                () -> prikaziPocetniEkran(
+                        "Modul: " + nazivModula
+                                + "\nUskoro dostupno."
+                )
         );
     }
+    @FXML private void prikaziPocetniEkran(String poruka) {
+        BorderPane root =
+                (BorderPane) btnKlijenti.getScene().getRoot();
 
+        VBox pocetniEkran = new VBox(12);
+        pocetniEkran.setAlignment(
+                javafx.geometry.Pos.CENTER
+        );
+
+        Label naslov = new Label("InvoTime");
+        naslov.setStyle("-fx-font-size: 22px; -fx-font-weight: bold;");
+
+        Label opis = new Label(poruka);
+
+        pocetniEkran.getChildren().addAll(naslov, opis);
+        root.setCenter(pocetniEkran);
+    }
     @FXML
     private void handleOdjava() {
         SessionManager.getInstance().odjavi();

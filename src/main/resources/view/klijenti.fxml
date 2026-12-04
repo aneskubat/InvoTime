@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="ba.unze.ptf.invotime.controller.KlijentiController">
+    <top>
+        <VBox spacing="8" style="-fx-background-color: #f5f7fa;">
+            <padding><Insets top="16" right="16" bottom="10" left="16"/></padding>
+            <Label text="Klijenti" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <HBox spacing="8"><Label text="Pretraga:"/><TextField fx:id="pretraga" promptText="Naziv, grad ili JIB" HBox.hgrow="ALWAYS"/><Button text="Osvježi" onAction="#osvjezi"/></HBox>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tabela" prefHeight="330">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="48"/>
+                <TableColumn fx:id="colNaziv" text="Naziv" prefWidth="200"/>
+                <TableColumn fx:id="colGrad" text="Grad" prefWidth="95"/>
+                <TableColumn fx:id="colDrzava" text="Država" prefWidth="135"/>
+                <TableColumn fx:id="colJib" text="JIB" prefWidth="135"/>
+                <TableColumn fx:id="colPdv" text="PDV broj" prefWidth="130"/>
+                <TableColumn fx:id="colEmail" text="E-mail" prefWidth="160"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="90"/>
+            </columns>
+        </TableView>
+    </center>
+    <bottom>
+        <VBox spacing="10">
+            <padding><Insets top="12" right="16" bottom="16" left="16"/></padding>
+            <Label text="Odaberi klijenta za izmjenu ili popuni polja za novog" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="8" vgap="8">
+                <columnConstraints><ColumnConstraints prefWidth="85"/><ColumnConstraints hgrow="ALWAYS"/><ColumnConstraints prefWidth="85"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+                <Label text="Naziv *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="naziv" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Adresa" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="adresa" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                <Label text="Grad" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="grad" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Država *" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="drzava" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                <Label text="JIB" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="jib" promptText="13 cifara" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="PDV broj" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="pdv" promptText="12 cifara" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                <Label text="E-mail" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="email" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Telefon" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                <TextField fx:id="telefon" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+            </GridPane>
+            <HBox spacing="10"><Button text="Sačuvaj (dodaj/izmijeni)" onAction="#sacuvaj"/><Button text="Novi klijent / Očisti" onAction="#ocisti"/><Button text="Deaktiviraj odabranog" onAction="#deaktiviraj"/></HBox>
+            <Label fx:id="poruka" wrapText="true" style="-fx-text-fill: #325a85;"/>
+        </VBox>
+    </bottom>
+</BorderPane>
