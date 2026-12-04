@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- Glavni prozor (INV-10). Sekcije i permisije menija preuzete iz main-view.fxml (INV-8/INV-9). -->
+<!-- Glavni prozor (INV-10). Sekcije i permisije menija prema RBAC matrici iz INV-9. -->
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
             fx:controller="ba.unze.ptf.invotime.controller.MainLayoutController"
             stylesheets="@../css/light-theme.css" styleClass="glavni-layout">

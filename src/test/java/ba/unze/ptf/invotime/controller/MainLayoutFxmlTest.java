@@ -14,6 +14,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -38,6 +39,12 @@ class MainLayoutFxmlTest {
     @Test
     void putanjaGlavnogLayoutaJeIzPrirucnika() {
         assertEquals("/view/main_layout.fxml", MainLayoutController.FXML_PUTANJA);
+    }
+
+    @Test
+    void stariMainViewJeZamijenjenMainLayoutom() {
+        assertNull(MainLayoutController.class.getResource("/view/main-view.fxml"),
+                "main-view.fxml je zamijenjen sa main_layout.fxml (INV-10)");
     }
 
     @Test
