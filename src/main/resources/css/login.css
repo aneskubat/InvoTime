@@ -1,0 +1,102 @@
+.login-root {
+    -fx-background-color: #f1f5f9;
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+}
+
+.brand-panel {
+    -fx-background-color: linear-gradient(to bottom right, #0f172a, #1e3a5f);
+    -fx-padding: 40;
+}
+
+.brand-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #93c5fd;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.brand-desc {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+}
+
+.form-panel {
+    -fx-background-color: #ffffff;
+    -fx-padding: 40 48 40 48;
+}
+
+.form-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.form-subtitle {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+}
+
+.field-label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.text-input-field {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 10 12 10 12;
+    -fx-font-size: 14px;
+}
+
+.text-input-field:focused {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #2563eb;
+    -fx-border-width: 1.5;
+}
+
+.btn-primary {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 11 20 11 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.btn-nfc {
+    -fx-background-color: #0f766e;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 20 12 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-nfc:hover {
+    -fx-background-color: #115e59;
+}
+
+.error-label {
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
+.divider-text {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
