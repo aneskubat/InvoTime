@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Pocetni ekran. Brojke se pune kad DAO slojevi budu gotovi, a grafikone dodaje INV-21. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      styleClass="dashboard" spacing="20.0">
+
+    <Label text="Dobrodošli u InvoTime" styleClass="dashboard-naslov"/>
+    <Label text="Fakturisanje i evidencija radnog vremena na jednom mjestu." styleClass="dashboard-podnaslov"/>
+
+    <HBox spacing="16.0">
+        <VBox styleClass="kartica" HBox.hgrow="ALWAYS">
+            <Label text="Fakture ovaj mjesec" styleClass="kartica-naslov"/>
+            <Label fx:id="brojFaktura" text="—" styleClass="kartica-vrijednost"/>
+        </VBox>
+        <VBox styleClass="kartica" HBox.hgrow="ALWAYS">
+            <Label text="Neplaćene fakture" styleClass="kartica-naslov"/>
+            <Label fx:id="brojNeplacenih" text="—" styleClass="kartica-vrijednost"/>
+        </VBox>
+        <VBox styleClass="kartica" HBox.hgrow="ALWAYS">
+            <Label text="Radnici trenutno prisutni" styleClass="kartica-naslov"/>
+            <Label fx:id="brojPrisutnih" text="—" styleClass="kartica-vrijednost"/>
+        </VBox>
+        <VBox styleClass="kartica" HBox.hgrow="ALWAYS">
+            <Label text="Radni sati ovaj mjesec" styleClass="kartica-naslov"/>
+            <Label fx:id="radniSati" text="—" styleClass="kartica-vrijednost"/>
+        </VBox>
+    </HBox>
+
+    <StackPane fx:id="grafikoni" styleClass="kartica, grafikoni" VBox.vgrow="ALWAYS">
+        <Label text="Grafikoni prihoda i radnih sati (INV-21)" styleClass="poruka-u-izradi"/>
+    </StackPane>
+</VBox>

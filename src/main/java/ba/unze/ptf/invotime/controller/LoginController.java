@@ -21,7 +21,7 @@ import java.util.Optional;
 
 public class LoginController {
 
-    private static final String MAIN_VIEW_PATH = "/view/main-view.fxml";
+    private static final String MAIN_VIEW_PATH = MainLayoutController.FXML_PUTANJA;
     private static final String NFC_TERMINAL_VIEW_PATH = "/view/nfc-terminal.fxml";
 
     @FXML
@@ -111,7 +111,7 @@ public class LoginController {
 
             Stage stage = (Stage) btnPrijava.getScene().getWindow();
             stage.setTitle("InvoTime — " + korisnik.getPunoIme() + " (" + korisnik.getUlogaNaziv() + ")");
-            stage.setScene(new Scene(root, 1000, 650));
+            stage.setScene(new Scene(root, 1200, 750));
             stage.centerOnScreen();
         } catch (IOException e) {
             prikaziGresku("Prijava uspješna, ali nije moguće učitati glavni prozor aplikacije.");
