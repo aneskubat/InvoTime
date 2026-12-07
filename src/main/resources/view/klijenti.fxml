@@ -47,7 +47,7 @@
                 <Label text="Telefon" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
                 <TextField fx:id="telefon" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
             </GridPane>
-            <HBox spacing="10"><Button text="Sačuvaj (dodaj/izmijeni)" onAction="#sacuvaj"/><Button text="Novi klijent / Očisti" onAction="#ocisti"/><Button text="Deaktiviraj odabranog" onAction="#deaktiviraj"/></HBox>
+            <HBox spacing="10"><Button text="Sačuvaj (dodaj/izmijeni)" onAction="#sacuvaj"/><Button text="Novi klijent / Očisti" onAction="#ocisti"/><Button fx:id="btnAktivnost" text="Deaktiviraj" onAction="#promijeniAktivnost"/></HBox>
             <Label fx:id="poruka" wrapText="true" style="-fx-text-fill: #325a85;"/>
         </VBox>
     </bottom>

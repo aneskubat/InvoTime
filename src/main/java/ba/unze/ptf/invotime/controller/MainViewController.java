@@ -134,9 +134,35 @@ public class MainViewController {
     }
 
 
-    @FXML private void handleArtikli() {
-        otvoriModulUzProvjeru(Permisija.UPRAVLJANJE_ARTIKLIMA, "Upravljanje artiklima i uslugama");
+
+    @FXML
+    private void handleArtikli() {
+        UiAccessControl.izvrsiUzProvjeru(
+                Permisija.UPRAVLJANJE_ARTIKLIMA,
+                () -> {
+                    try {
+                        FXMLLoader loader = new FXMLLoader(
+                                getClass().getResource("/view/artikli.fxml")
+                        );
+
+                        Parent artikliView = loader.load();
+
+                        BorderPane root = (BorderPane)
+                                btnArtikli.getScene().getRoot();
+
+                        root.setCenter(artikliView);
+
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        lblStatusModula.setText(
+                                "Greška pri otvaranju artikala: "
+                                        + e.getMessage()
+                        );
+                    }
+                }
+        );
     }
+
 
     @FXML private void handleFakture() {
         otvoriModulUzProvjeru(Permisija.UPRAVLJANJE_FAKTURAMA, "Fakturisanje i uplate");

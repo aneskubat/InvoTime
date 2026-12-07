@@ -71,6 +71,21 @@ public class KlijentDAO {
             return ps.executeUpdate() > 0;
         }
     }
+    public boolean aktiviraj(int klijentId) throws SQLException {
+        String sql = """
+        UPDATE klijenti
+        SET aktivan = 1
+        WHERE klijent_id = ?
+        """;
+
+        try (Connection conn = DatabaseConnection
+                .getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, klijentId);
+            return ps.executeUpdate() > 0;
+        }
+    }
 
     public static void validiraj(Klijent k) {
         if (k == null) throw new IllegalArgumentException("Klijent nije unesen.");

@@ -21,13 +21,19 @@ public class KlijentiController {
     @FXML private TableColumn<Klijent, String> colStatus;
     @FXML private TextField pretraga, naziv, adresa, grad, drzava, jib, pdv, email, telefon;
     @FXML private Label poruka;
+    @FXML private Button btnAktivnost;
     private final KlijentDAO dao = new KlijentDAO();
     private final ObservableList<Klijent> stavke = FXCollections.observableArrayList();
     private FilteredList<Klijent> filtrirane;
     private Klijent odabrani;
 
-    @FXML private void initialize() {
-        new AuthorizationService().zahtijevajPermisiju(Permisija.UPRAVLJANJE_KLIJENTIMA);
+
+    @FXML
+    private void initialize() {
+        new AuthorizationService().zahtijevajPermisiju(
+                Permisija.UPRAVLJANJE_KLIJENTIMA
+        );
+
         colId.setCellValueFactory(new PropertyValueFactory<>("klijentId"));
         colNaziv.setCellValueFactory(new PropertyValueFactory<>("naziv"));
         colGrad.setCellValueFactory(new PropertyValueFactory<>("grad"));
@@ -35,17 +41,57 @@ public class KlijentiController {
         colJib.setCellValueFactory(new PropertyValueFactory<>("jib"));
         colPdv.setCellValueFactory(new PropertyValueFactory<>("pdvBroj"));
         colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
-        colStatus.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(c.getValue().isAktivan() ? "Aktivan" : "Neaktivan"));
+
+        colStatus.setCellValueFactory(c ->
+                new javafx.beans.property.SimpleStringProperty(
+                        c.getValue().isAktivan() ? "Aktivan" : "Neaktivan"
+                )
+        );
+
         filtrirane = new FilteredList<>(stavke, k -> true);
         tabela.setItems(filtrirane);
+
         pretraga.textProperty().addListener((o, old, value) -> {
-            String q = value == null ? "" : value.toLowerCase(Locale.ROOT).trim();
-            filtrirane.setPredicate(k -> q.isEmpty() || sadrzi(k.getNaziv(),q) || sadrzi(k.getGrad(),q) || sadrzi(k.getJib(),q));
+            String q = value == null
+                    ? ""
+                    : value.toLowerCase(Locale.ROOT).trim();
+
+            filtrirane.setPredicate(k ->
+                    q.isEmpty()
+                            || sadrzi(k.getNaziv(), q)
+                            || sadrzi(k.getGrad(), q)
+                            || sadrzi(k.getJib(), q)
+            );
         });
-        tabela.getSelectionModel().selectedItemProperty().addListener((o, old, value) -> popuni(value));
+
+        // Dugme je onemogućeno dok klijent nije odabran
+        btnAktivnost.setDisable(true);
+
+        tabela.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((o, old, value) -> {
+
+                    // Postojeća funkcionalnost popunjavanja forme
+                    popuni(value);
+
+                    if (value != null) {
+                        btnAktivnost.setText(
+                                value.isAktivan()
+                                        ? "Deaktiviraj"
+                                        : "Aktiviraj"
+                        );
+
+                        btnAktivnost.setDisable(false);
+                    } else {
+                        btnAktivnost.setText("Deaktiviraj");
+                        btnAktivnost.setDisable(true);
+                    }
+                });
+
         ocisti();
         osvjezi();
     }
+
 
     private static boolean sadrzi(String s, String q) { return s != null && s.toLowerCase(Locale.ROOT).contains(q); }
 
@@ -75,17 +121,69 @@ public class KlijentiController {
           catch (SQLException e) { greska(e); }
     }
 
-    @FXML private void deaktiviraj() {
-        if (odabrani == null) { poruka.setText("Prvo odaberi klijenta."); return; }
-        Alert potvrda = new Alert(Alert.AlertType.CONFIRMATION, "Deaktivirati klijenta: " + odabrani.getNaziv() + "?", ButtonType.YES, ButtonType.NO);
-        if (potvrda.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) return;
+
+
+
+    @FXML
+    private void promijeniAktivnost() {
+
+        Klijent k = tabela.getSelectionModel().getSelectedItem();
+
+        if (k == null) {
+            poruka.setText("Prvo odaberi klijenta.");
+            return;
+        }
+
         try {
-            dao.deaktiviraj(odabrani.getKlijentId());
-            stavke.setAll(dao.dohvatiSve());
-            ocisti();
-            poruka.setText("Klijent deaktiviran.");
-        } catch (SQLException | RuntimeException e) { greska(e); }
+            new AuthorizationService().zahtijevajPermisiju(
+                    Permisija.UPRAVLJANJE_KLIJENTIMA
+            );
+
+            boolean aktivan = k.isAktivan();
+
+            String akcija = aktivan
+                    ? "deaktivirati"
+                    : "aktivirati";
+
+            Alert potvrda = new Alert(
+                    Alert.AlertType.CONFIRMATION,
+                    "Želite li " + akcija + " klijenta: "
+                            + k.getNaziv() + "?",
+                    ButtonType.YES,
+                    ButtonType.NO
+            );
+
+            if (potvrda.showAndWait().orElse(ButtonType.NO)
+                    != ButtonType.YES) {
+                return;
+            }
+
+            boolean uspjeh;
+
+            if (aktivan) {
+                uspjeh = dao.deaktiviraj(k.getKlijentId());
+            } else {
+                uspjeh = dao.aktiviraj(k.getKlijentId());
+            }
+
+            if (uspjeh) {
+                stavke.setAll(dao.dohvatiSve());
+                ocisti();
+
+                poruka.setText(
+                        aktivan
+                                ? "Klijent je deaktiviran."
+                                : "Klijent je ponovo aktiviran."
+                );
+            } else {
+                poruka.setText("Klijent nije pronađen.");
+            }
+
+        } catch (SQLException | RuntimeException e) {
+            greska(e);
+        }
     }
+
 
     @FXML private void ocisti() {
         odabrani = null;

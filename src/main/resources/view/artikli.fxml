@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ba.unze.ptf.invotime.controller.ArtikliController"
+      spacing="14" prefWidth="800">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Upravljanje artiklima i uslugama"
+           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10">
+        <TextField fx:id="txtPretraga"
+                   promptText="Pretraga po šifri, nazivu ili tipu..."
+                   HBox.hgrow="ALWAYS"/>
+        <Button text="Osvježi" onAction="#osvjezi"/>
+    </HBox>
+
+    <TableView fx:id="tabelaArtikala"
+               VBox.vgrow="ALWAYS"
+               prefHeight="260">
+        <columns>
+            <TableColumn fx:id="colSifra"
+                         text="Šifra" prefWidth="90"/>
+            <TableColumn fx:id="colNaziv"
+                         text="Naziv" prefWidth="210"/>
+            <TableColumn fx:id="colTip"
+                         text="Tip" prefWidth="90"/>
+            <TableColumn fx:id="colCijena"
+                         text="Cijena (KM)" prefWidth="110"/>
+            <TableColumn fx:id="colPdv"
+                         text="PDV (%)" prefWidth="85"/>
+            <TableColumn fx:id="colStatus"
+                         text="Status" prefWidth="90"/>
+        </columns>
+    </TableView>
+
+    <Separator/>
+
+    <Label text="Podaci o artiklu"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="125"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="125"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Šifra:" GridPane.rowIndex="0"
+               GridPane.columnIndex="0"/>
+        <TextField fx:id="txtSifra"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Naziv:" GridPane.rowIndex="0"
+               GridPane.columnIndex="2"/>
+        <TextField fx:id="txtNaziv"
+                   GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+        <Label text="Tip:" GridPane.rowIndex="1"
+               GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTip" maxWidth="Infinity"
+                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Jedinica mjere:" GridPane.rowIndex="1"
+               GridPane.columnIndex="2"/>
+        <TextField fx:id="txtJedinica"
+                   promptText="kom, sat, m2..."
+                   GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+        <Label text="Cijena bez PDV:" GridPane.rowIndex="2"
+               GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCijena"
+                   promptText="50.00"
+                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="PDV stopa (%):" GridPane.rowIndex="2"
+               GridPane.columnIndex="2"/>
+        <TextField fx:id="txtPdv" text="17.00"
+                   GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+        <Label text="Opis:" GridPane.rowIndex="3"
+               GridPane.columnIndex="0"/>
+        <TextArea fx:id="txtOpis" prefRowCount="2"
+                  wrapText="true"
+                  GridPane.rowIndex="3"
+                  GridPane.columnIndex="1"
+                  GridPane.columnSpan="3"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="Dodaj novi" onAction="#dodaj"
+                style="-fx-background-color: #2563eb; -fx-text-fill: white;"/>
+        <Button text="Sačuvaj izmjene" onAction="#sacuvajIzmjene"/>
+        <Button fx:id="btnAktivnost" text="Deaktiviraj" onAction="#promijeniAktivnost"/>
+        <Button text="Očisti formu" onAction="#ocistiFormu"/>
+    </HBox>
+
+    <Label fx:id="lblPoruka"
+           wrapText="true"
+           style="-fx-text-fill: #555;"/>
+</VBox>
