@@ -11,10 +11,13 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("/view/main-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 800, 500);
-        stage.setTitle("InvoTime — M. S. COMPANY");
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("/view/login.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 860, 540);
+        stage.setTitle("InvoTime — Prijava | M. S. COMPANY");
+        stage.setMinWidth(760);
+        stage.setMinHeight(480);
         stage.setScene(scene);
+        stage.centerOnScreen();
         stage.show();
     }
 

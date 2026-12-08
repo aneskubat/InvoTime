@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ba.unze.ptf.invotime.controller.LoginController"
+      stylesheets="@../css/login.css"
+      styleClass="login-root"
+      prefWidth="860.0" prefHeight="540.0">
+
+    <!-- Lijeva strana: brendiranje i brzi pristup NFC terminalu -->
+    <VBox styleClass="brand-panel" prefWidth="350.0" spacing="16.0" alignment="CENTER_LEFT">
+        <Label text="InvoTime" styleClass="brand-title"/>
+        <Label text="M. S. COMPANY d.o.o. Zenica" styleClass="brand-subtitle"/>
+        <Label text="ERP sistem za fakturisanje i NFC evidenciju radnog vremena za odjele Metalne konstrukcije i Fitness."
+               wrapText="true" styleClass="brand-desc"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <VBox spacing="10.0">
+            <Label text="Brza prijava i odjava radnika karticom:" styleClass="brand-desc" wrapText="true"/>
+            <Button fx:id="btnNfcTerminal"
+                    text="NFC Terminal (Prijava / Odjava)"
+                    onAction="#handleOtvoriNfcTerminal"
+                    maxWidth="Infinity"
+                    styleClass="btn-nfc"/>
+        </VBox>
+    </VBox>
+
+    <!-- Desna strana: forma za prijavu korisnika -->
+    <VBox styleClass="form-panel" HBox.hgrow="ALWAYS" spacing="14.0" alignment="CENTER_LEFT">
+        <VBox spacing="4.0">
+            <Label text="Prijava na sistem" styleClass="form-title"/>
+            <Label text="Unesite korisničko ime i lozinku za pristup aplikaciji." styleClass="form-subtitle"/>
+        </VBox>
+
+        <VBox spacing="6.0">
+            <VBox.margin>
+                <Insets top="12.0"/>
+            </VBox.margin>
+            <Label text="Korisničko ime" styleClass="field-label"/>
+            <TextField fx:id="txtKorisnickoIme"
+                       promptText="npr. admin"
+                       styleClass="text-input-field"/>
+        </VBox>
+
+        <VBox spacing="6.0">
+            <Label text="Lozinka" styleClass="field-label"/>
+            <PasswordField fx:id="txtLozinka"
+                           promptText="Unesite lozinku"
+                           onAction="#handlePrijava"
+                           styleClass="text-input-field"/>
+        </VBox>
+
+        <Label fx:id="lblGreska"
+               text=""
+               wrapText="true"
+               managed="false"
+               visible="false"
+               styleClass="error-label"/>
+
+        <Button fx:id="btnPrijava"
+                text="Prijavi se"
+                defaultButton="true"
+                onAction="#handlePrijava"
+                maxWidth="Infinity"
+                styleClass="btn-primary">
+            <VBox.margin>
+                <Insets top="6.0"/>
+            </VBox.margin>
+        </Button>
+
+        <HBox alignment="CENTER" spacing="10.0">
+            <VBox.margin>
+                <Insets top="10.0"/>
+            </VBox.margin>
+            <Separator HBox.hgrow="ALWAYS"/>
+            <Label text="Sigurna BCrypt autentifikacija" styleClass="divider-text"/>
+            <Separator HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </VBox>
+
+</HBox>
