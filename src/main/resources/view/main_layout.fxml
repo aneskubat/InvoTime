@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Glavni prozor (INV-10). Sekcije i permisije menija prema RBAC matrici iz INV-9. -->
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ba.unze.ptf.invotime.controller.MainLayoutController"
+            stylesheets="@../css/light-theme.css" styleClass="glavni-layout">
+
+    <left>
+        <VBox styleClass="bocni-meni" prefWidth="240.0">
+            <VBox spacing="2.0">
+                <padding>
+                    <Insets top="18.0" right="12.0" bottom="8.0" left="12.0"/>
+                </padding>
+                <Label text="InvoTime" styleClass="meni-logo"/>
+                <Label text="M. S. COMPANY d.o.o. Zenica" styleClass="meni-firma"/>
+            </VBox>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="meni-scroll" VBox.vgrow="ALWAYS">
+                <VBox fx:id="meni" spacing="2.0">
+                    <padding>
+                        <Insets top="4.0" right="12.0" bottom="8.0" left="12.0"/>
+                    </padding>
+
+                    <VBox fx:id="sekcijaMojProfil" styleClass="meni-sekcija" spacing="2.0">
+                        <Label text="MOJ PROFIL" styleClass="meni-sekcija-naslov"/>
+                        <Button text="Dashboard" userData="DASHBOARD" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
+                        <Button text="Moje smjene" userData="MOJE_SMJENE" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
+                        <Button text="Postavke" userData="POSTAVKE" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox fx:id="sekcijaFakturisanje" styleClass="meni-sekcija" spacing="2.0">
+                        <Label text="FAKTURISANJE" styleClass="meni-sekcija-naslov"/>
+                        <Button text="Klijenti" userData="KLIJENTI" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
+                        <Button text="Artikli i usluge" userData="ARTIKLI" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
+                        <Button text="Fakture i uplate" userData="FAKTURE" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
+                        <Button text="Izvještaji" userData="IZVJESTAJI" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox fx:id="sekcijaAdministracija" styleClass="meni-sekcija" spacing="2.0">
+                        <Label text="ADMINISTRACIJA" styleClass="meni-sekcija-naslov"/>
+                        <Button text="Zaposlenici i odjeli" userData="ZAPOSLENICI" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
+                        <Button text="Korisnici i uloge" userData="KORISNICI" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
+                        <Button text="NFC kartice" userData="NFC_KARTICE" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
+                        <Button text="Sve smjene i korekcije" userData="SVE_SMJENE" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
+                        <Button text="Backup / Restore" userData="BACKUP_RESTORE" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
+                        <Button text="Audit log" userData="AUDIT_LOG" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+
+            <VBox spacing="8.0" minHeight="-Infinity">
+                <padding>
+                    <Insets top="8.0" right="12.0" bottom="14.0" left="12.0"/>
+                </padding>
+                <Separator styleClass="meni-separator"/>
+                <Label fx:id="korisnikInfo" styleClass="meni-korisnik" wrapText="true" minHeight="-Infinity"/>
+                <Button fx:id="btnOdjava" text="Odjava" onAction="#onOdjava"
+                        styleClass="meni-dugme, odjava" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox>
+            <HBox styleClass="zaglavlje">
+                <Label fx:id="naslovEkrana" styleClass="naslov-ekrana"/>
+            </HBox>
+            <StackPane fx:id="sadrzaj" styleClass="sadrzaj" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </center>
+</BorderPane>
