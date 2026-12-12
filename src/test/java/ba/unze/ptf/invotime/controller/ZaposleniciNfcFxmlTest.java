@@ -22,6 +22,26 @@ class ZaposleniciNfcFxmlTest {
     @Test
     void ekraniZaposleniciINfcImajuFxml() {
         assertTrue(Ekran.ZAPOSLENICI.imaFxml(), "Nema " + Ekran.ZAPOSLENICI.getFxmlPutanja());
+        assertTrue(Ekran.NFC_KARTICE.imaFxml(), "Nema " + Ekran.NFC_KARTICE.getFxmlPutanja());
+    }
+
+    @Test
+    void nfcKarticeKoristiSvojKontroler() throws Exception {
+        assertEquals(NfcKarticeController.class.getName(), kontroler(Ekran.NFC_KARTICE));
+    }
+
+    @Test
+    void nfcKarticeImaSvaPolja() throws Exception {
+        Set<String> ids = fxIdovi(Ekran.NFC_KARTICE);
+        for (String id : new String[] {"tabela", "colUid", "colZaposlenik", "colDatumDodjele", "colStatus",
+                "colDatumDeaktivacije", "zaposlenik", "uid", "btnDeaktiviraj", "poruka"}) {
+            assertTrue(ids.contains(id), "Nedostaje fx:id=" + id);
+        }
+    }
+
+    @Test
+    void nfcKarticeNemaInlineStilova() throws Exception {
+        assertNemaInlineStilova(Ekran.NFC_KARTICE);
     }
 
     @Test
