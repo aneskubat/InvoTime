@@ -128,15 +128,26 @@ public class ZaposleniciController {
     @FXML
     private void ocisti() {
         tabela.getSelectionModel().clearSelection();
+        ocistiPolja();
+    }
+
+    private void ocistiPolja() {
         odabrani = null;
         for (TextField f : new TextField[] {ime, prezime, pozicija, satnica, email, telefon}) f.clear();
         odjel.getSelectionModel().clearSelection();
         datumZaposlenja.setValue(LocalDate.now());
     }
 
+    /**
+     * Puni formu odabranim zaposlenikom. Kad se odabir izgubi (npr. nakon Osvjezi), forma se prazni,
+     * inace bi Sacuvaj dodao novog zaposlenika sa podacima koji izgledaju kao izmjena postojeceg.
+     */
     private void popuni(Zaposlenik z) {
+        if (z == null) {
+            ocistiPolja();
+            return;
+        }
         odabrani = z;
-        if (z == null) return;
         ime.setText(z.getIme());
         prezime.setText(z.getPrezime());
         pozicija.setText(z.getPozicija());
