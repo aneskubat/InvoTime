@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="ba.unze.ptf.invotime.controller.NfcKarticeController">
+    <top>
+        <HBox styleClass="crud-traka">
+            <Label text="Dodjela i deaktivacija NFC kartica (jedan UID pripada samo jednom radniku)" styleClass="crud-napomena" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="Osvježi" onAction="#osvjezi"/>
+        </HBox>
+    </top>
+    <center>
+        <TableView fx:id="tabela" prefHeight="330">
+            <columns>
+                <TableColumn fx:id="colUid" text="UID kartice" prefWidth="180"/>
+                <TableColumn fx:id="colZaposlenik" text="Zaposlenik" prefWidth="200"/>
+                <TableColumn fx:id="colDatumDodjele" text="Dodijeljena" prefWidth="135"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="90"/>
+                <TableColumn fx:id="colDatumDeaktivacije" text="Deaktivirana" prefWidth="135"/>
+            </columns>
+        </TableView>
+    </center>
+    <bottom>
+        <VBox styleClass="crud-forma">
+            <Label text="Dodijeli karticu radniku" styleClass="crud-forma-naslov"/>
+            <GridPane hgap="8" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="110"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints prefWidth="110"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Zaposlenik *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="zaposlenik" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="UID kartice *" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="uid" promptText="npr. 04A1B2C3" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+            </GridPane>
+            <Label text="UID se unosi ručno; čitanje sa NFC čitača dolazi u INV-17. Ako radnik već ima aktivnu karticu, stara se automatski deaktivira." styleClass="crud-napomena" wrapText="true"/>
+            <HBox spacing="10">
+                <Button text="Dodijeli karticu" onAction="#dodijeli"/>
+                <Button fx:id="btnDeaktiviraj" text="Deaktiviraj karticu" onAction="#deaktiviraj"/>
+            </HBox>
+            <Label fx:id="poruka" wrapText="true" styleClass="crud-poruka"/>
+        </VBox>
+    </bottom>
+</BorderPane>

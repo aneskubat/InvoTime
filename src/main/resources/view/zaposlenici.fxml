@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="ba.unze.ptf.invotime.controller.ZaposleniciController">
+    <top>
+        <HBox styleClass="crud-traka">
+            <Label text="Unos, izmjena i deaktivacija radnika po odjelima" styleClass="crud-napomena" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="Osvježi" onAction="#osvjezi"/>
+        </HBox>
+    </top>
+    <center>
+        <TableView fx:id="tabela" prefHeight="330">
+            <columns>
+                <TableColumn fx:id="colIme" text="Ime" prefWidth="110"/>
+                <TableColumn fx:id="colPrezime" text="Prezime" prefWidth="120"/>
+                <TableColumn fx:id="colPozicija" text="Pozicija" prefWidth="130"/>
+                <TableColumn fx:id="colSatnica" text="Satnica" prefWidth="85"/>
+                <TableColumn fx:id="colOdjel" text="Odjel" prefWidth="150"/>
+                <TableColumn fx:id="colDatumZaposlenja" text="Zaposlen od" prefWidth="95"/>
+                <TableColumn fx:id="colNfcUid" text="NFC UID" prefWidth="130"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="85"/>
+            </columns>
+        </TableView>
+    </center>
+    <bottom>
+        <VBox styleClass="crud-forma">
+            <Label text="Odaberi radnika za izmjenu ili popuni polja za novog" styleClass="crud-forma-naslov"/>
+            <GridPane hgap="8" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="110"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints prefWidth="110"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Ime *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="ime" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Prezime *" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="prezime" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                <Label text="Pozicija *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="pozicija" promptText="npr. Varilac, Trener" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Satnica (KM) *" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="satnica" promptText="npr. 12,50" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                <Label text="Odjel *" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="odjel" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Zaposlen od *" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <DatePicker fx:id="datumZaposlenja" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                <Label text="E-mail" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="email" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Telefon" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                <TextField fx:id="telefon" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+            </GridPane>
+            <HBox spacing="10">
+                <Button text="Sačuvaj (dodaj/izmijeni)" onAction="#sacuvaj"/>
+                <Button text="Novi zaposlenik / Očisti" onAction="#ocisti"/>
+                <Button fx:id="btnAktivnost" text="Deaktiviraj" onAction="#promijeniAktivnost"/>
+            </HBox>
+            <Label fx:id="poruka" wrapText="true" styleClass="crud-poruka"/>
+        </VBox>
+    </bottom>
+</BorderPane>

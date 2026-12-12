@@ -157,3 +157,29 @@
     -fx-shape: " ";
     -fx-padding: 0;
 }
+
+/* INV-11: zajednicki stilovi CRUD ekrana (Zaposlenici, NFC kartice) - bez inline style u FXML-u */
+.crud-traka {
+    -fx-padding: 0 0 10 0;
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+}
+
+.crud-forma {
+    -fx-padding: 12 0 0 0;
+    -fx-spacing: 10;
+}
+
+.crud-forma-naslov {
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.crud-poruka {
+    -fx-text-fill: #325a85;
+}
+
+.crud-napomena {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+}
