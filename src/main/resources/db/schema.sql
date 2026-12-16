@@ -33,6 +33,8 @@ CREATE TABLE zaposlenici (
     datum_zaposlenja DATE NOT NULL,
     datum_prestanka DATE NULL,
     aktivan BOOLEAN NOT NULL DEFAULT TRUE,
+    pozicija VARCHAR(100) NULL,
+    satnica DECIMAL(10,2) NULL,
     PRIMARY KEY (zaposlenik_id),
     UNIQUE KEY uq_zaposlenici_email (email),
     KEY idx_zaposlenici_odjel (odjel_id),
