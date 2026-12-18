@@ -1,4 +1,3 @@
-
 package ba.unze.ptf.invotime.model;
 
 import java.math.BigDecimal;
@@ -8,6 +7,8 @@ import java.util.List;
 
 public class Faktura {
 
+    // Osnovni podaci fakture
+
     private long fakturaId;
     private String brojFakture;
     private int firmaId;
@@ -15,23 +16,46 @@ public class Faktura {
     private int odjelId;
     private int kreiraoKorisnikId;
 
+    // Datumi
+
     private LocalDate datumIzdavanja;
     private LocalDate datumDospijeca;
+    private LocalDate datumIsporuke;
+
+    // Podaci o placanju
 
     private String valuta = "BAM";
     private String status = "NACRT";
+    private String nacinPlacanja = "VIRMAN";
+    private String brojFiskalnogRacuna;
     private String napomena;
+
+    // Podaci o izdavaocu fakture
+
+    private String izdavalacNaziv;
+    private String izdavalacAdresa;
+    private String izdavalacJib;
+    private String izdavalacPdvBroj;
+    private String izdavalacIban;
+
+    // Podaci o klijentu
+
+    private String klijentNaziv;
+    private String klijentAdresa;
+    private String klijentDrzava;
+    private String klijentJib;
+    private String klijentPdvBroj;
+
+    // Finansijski podaci
 
     private BigDecimal osnovica = BigDecimal.ZERO;
     private BigDecimal pdvIznos = BigDecimal.ZERO;
     private BigDecimal ukupanIznos = BigDecimal.ZERO;
 
-    private String brojFiskalnogRacuna;
-    private LocalDate datumIsporuke;
-    private String nacinPlacanja = "VIRMAN";
-    private String klijentNaziv;
+    // Stavke fakture
 
     private List<StavkaFakture> stavke = new ArrayList<>();
+
 
     public long getFakturaId() {
         return fakturaId;
@@ -81,6 +105,9 @@ public class Faktura {
         this.kreiraoKorisnikId = kreiraoKorisnikId;
     }
 
+
+    // Datumi
+
     public LocalDate getDatumIzdavanja() {
         return datumIzdavanja;
     }
@@ -96,6 +123,17 @@ public class Faktura {
     public void setDatumDospijeca(LocalDate datumDospijeca) {
         this.datumDospijeca = datumDospijeca;
     }
+
+    public LocalDate getDatumIsporuke() {
+        return datumIsporuke;
+    }
+
+    public void setDatumIsporuke(LocalDate datumIsporuke) {
+        this.datumIsporuke = datumIsporuke;
+    }
+
+
+    // Podaci o placanju
 
     public String getValuta() {
         return valuta;
@@ -113,6 +151,24 @@ public class Faktura {
         this.status = status;
     }
 
+    public String getNacinPlacanja() {
+        return nacinPlacanja;
+    }
+
+    public void setNacinPlacanja(String nacinPlacanja) {
+        this.nacinPlacanja = nacinPlacanja;
+    }
+
+    public String getBrojFiskalnogRacuna() {
+        return brojFiskalnogRacuna;
+    }
+
+    public void setBrojFiskalnogRacuna(
+            String brojFiskalnogRacuna) {
+
+        this.brojFiskalnogRacuna = brojFiskalnogRacuna;
+    }
+
     public String getNapomena() {
         return napomena;
     }
@@ -120,6 +176,95 @@ public class Faktura {
     public void setNapomena(String napomena) {
         this.napomena = napomena;
     }
+
+
+    // Podaci o izdavaocu
+
+    public String getIzdavalacNaziv() {
+        return izdavalacNaziv;
+    }
+
+    public void setIzdavalacNaziv(String izdavalacNaziv) {
+        this.izdavalacNaziv = izdavalacNaziv;
+    }
+
+    public String getIzdavalacAdresa() {
+        return izdavalacAdresa;
+    }
+
+    public void setIzdavalacAdresa(String izdavalacAdresa) {
+        this.izdavalacAdresa = izdavalacAdresa;
+    }
+
+    public String getIzdavalacJib() {
+        return izdavalacJib;
+    }
+
+    public void setIzdavalacJib(String izdavalacJib) {
+        this.izdavalacJib = izdavalacJib;
+    }
+
+    public String getIzdavalacPdvBroj() {
+        return izdavalacPdvBroj;
+    }
+
+    public void setIzdavalacPdvBroj(String izdavalacPdvBroj) {
+        this.izdavalacPdvBroj = izdavalacPdvBroj;
+    }
+
+    public String getIzdavalacIban() {
+        return izdavalacIban;
+    }
+
+    public void setIzdavalacIban(String izdavalacIban) {
+        this.izdavalacIban = izdavalacIban;
+    }
+
+
+    // Podaci o klijentu
+
+    public String getKlijentNaziv() {
+        return klijentNaziv;
+    }
+
+    public void setKlijentNaziv(String klijentNaziv) {
+        this.klijentNaziv = klijentNaziv;
+    }
+
+    public String getKlijentAdresa() {
+        return klijentAdresa;
+    }
+
+    public void setKlijentAdresa(String klijentAdresa) {
+        this.klijentAdresa = klijentAdresa;
+    }
+
+    public String getKlijentDrzava() {
+        return klijentDrzava;
+    }
+
+    public void setKlijentDrzava(String klijentDrzava) {
+        this.klijentDrzava = klijentDrzava;
+    }
+
+    public String getKlijentJib() {
+        return klijentJib;
+    }
+
+    public void setKlijentJib(String klijentJib) {
+        this.klijentJib = klijentJib;
+    }
+
+    public String getKlijentPdvBroj() {
+        return klijentPdvBroj;
+    }
+
+    public void setKlijentPdvBroj(String klijentPdvBroj) {
+        this.klijentPdvBroj = klijentPdvBroj;
+    }
+
+
+    // Finansijski podaci
 
     public BigDecimal getOsnovica() {
         return osnovica;
@@ -145,6 +290,9 @@ public class Faktura {
         this.ukupanIznos = ukupanIznos;
     }
 
+
+    // Stavke fakture
+
     public List<StavkaFakture> getStavke() {
         return stavke;
     }
@@ -152,32 +300,16 @@ public class Faktura {
     public void setStavke(List<StavkaFakture> stavke) {
         this.stavke = stavke;
     }
-    public String getBrojFiskalnogRacuna() {
-        return brojFiskalnogRacuna;
-    }
 
-    public void setBrojFiskalnogRacuna(String brojFiskalnogRacuna) {
-        this.brojFiskalnogRacuna = brojFiskalnogRacuna;
-    }
 
-    public LocalDate getDatumIsporuke() {
-        return datumIsporuke;
-    }
+    // Prikaz broja fakture na racunu
+    // Primjer: 2026-0040 -> 40/2026 (BF 2369)
 
-    public void setDatumIsporuke(LocalDate datumIsporuke) {
-        this.datumIsporuke = datumIsporuke;
-    }
-
-    public String getNacinPlacanja() {
-        return nacinPlacanja;
-    }
-
-    public void setNacinPlacanja(String nacinPlacanja) {
-        this.nacinPlacanja = nacinPlacanja;
-    }
     public String getPrikazniBrojFakture() {
+
         if (brojFakture == null ||
                 !brojFakture.matches("\\d{4}-\\d{4}")) {
+
             return brojFakture;
         }
 
@@ -194,12 +326,5 @@ public class Faktura {
         }
 
         return rezultat;
-    }
-    public String getKlijentNaziv() {
-        return klijentNaziv;
-    }
-
-    public void setKlijentNaziv(String klijentNaziv) {
-        this.klijentNaziv = klijentNaziv;
     }
 }

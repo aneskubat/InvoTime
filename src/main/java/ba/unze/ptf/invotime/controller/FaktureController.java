@@ -2,6 +2,7 @@ package ba.unze.ptf.invotime.controller;
 
 import ba.unze.ptf.invotime.model.Faktura;
 import ba.unze.ptf.invotime.service.FakturaService;
+import ba.unze.ptf.invotime.service.FakturaPdfService;
 import ba.unze.ptf.invotime.security.AuthorizationService;
 import ba.unze.ptf.invotime.security.Permisija;
 
@@ -9,24 +10,31 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
+
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import javafx.stage.FileChooser;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+import java.io.File;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Locale;
-
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
-import javafx.stage.Modality;
 
 public class FaktureController {
 
     private final FakturaService fakturaService =
             new FakturaService();
+
+    private final FakturaPdfService fakturaPdfService =
+            new FakturaPdfService();
 
     private final ObservableList<Faktura> fakture =
             FXCollections.observableArrayList();
@@ -70,6 +78,9 @@ public class FaktureController {
     private Button btnPregled;
 
     @FXML
+    private Button btnPdf;
+
+    @FXML
     private Button btnIzmijeni;
 
     @FXML
@@ -84,6 +95,7 @@ public class FaktureController {
     @FXML
     private Label lblPoruka;
 
+
     @FXML
     private void initialize() {
 
@@ -91,7 +103,8 @@ public class FaktureController {
                 Permisija.UPRAVLJANJE_FAKTURAMA);
 
         colBroj.setCellValueFactory(
-                new PropertyValueFactory<>("prikazniBrojFakture"));
+                new PropertyValueFactory<>(
+                        "prikazniBrojFakture"));
 
         colKlijent.setCellValueFactory(
                 new PropertyValueFactory<>("klijentNaziv"));
@@ -119,16 +132,19 @@ public class FaktureController {
                 "NACRT",
                 "IZDATA",
                 "PLACENA",
-                "STORNIRANA"
-        );
+                "STORNIRANA");
 
         cmbStatus.setValue("SVI");
 
         filtriraneFakture =
                 new FilteredList<>(fakture, f -> true);
 
-        SortedList<Faktura> sortirane = new SortedList<>(filtriraneFakture);
-        sortirane.comparatorProperty().bind(tabelaFaktura.comparatorProperty());
+        SortedList<Faktura> sortirane =
+                new SortedList<>(filtriraneFakture);
+
+        sortirane.comparatorProperty().bind(
+                tabelaFaktura.comparatorProperty());
+
         tabelaFaktura.setItems(sortirane);
 
         txtPretraga.textProperty().addListener(
@@ -146,6 +162,7 @@ public class FaktureController {
 
         osvjezi();
     }
+
 
     @FXML
     private void osvjezi() {
@@ -166,10 +183,11 @@ public class FaktureController {
         } catch (Exception e) {
 
             lblPoruka.setText(
-                    "Greska pri ucitavanju: "
+                    "Greška pri učitavanju: "
                             + e.getMessage());
         }
     }
+
 
     private void filtriraj() {
 
@@ -187,23 +205,29 @@ public class FaktureController {
                             faktura.getPrikazniBrojFakture(),
                             tekst)
                             || sadrzi(
-                            faktura.getKlijentNaziv(), tekst);
+                            faktura.getKlijentNaziv(),
+                            tekst);
 
             boolean odgovaraStatusu =
                     status == null
                             || "SVI".equals(status)
-                            || status.equals(faktura.getStatus());
+                            || status.equals(
+                            faktura.getStatus());
 
             return odgovaraTekstu && odgovaraStatusu;
         });
     }
 
-    private boolean sadrzi(String vrijednost, String tekst) {
 
-        return vrijednost != null &&
-                vrijednost.toLowerCase(Locale.ROOT)
-                        .contains(tekst);
+    private boolean sadrzi(
+            String vrijednost,
+            String tekst) {
+
+        return vrijednost != null
+                && vrijednost.toLowerCase(Locale.ROOT)
+                .contains(tekst);
     }
+
 
     private void azurirajDugmad(Faktura faktura) {
 
@@ -216,17 +240,25 @@ public class FaktureController {
                 "IZDATA".equals(faktura.getStatus());
 
         btnPregled.setDisable(!odabrana);
+
+        btnPdf.setDisable(!odabrana);
+
         btnIzmijeni.setDisable(!nacrt);
+
         btnIzdaj.setDisable(!nacrt);
+
         btnObrisi.setDisable(!nacrt);
+
         btnStorniraj.setDisable(!izdata);
     }
+
 
     private Faktura odabranaFaktura() {
 
         return tabelaFaktura.getSelectionModel()
                 .getSelectedItem();
     }
+
 
     @FXML
     private void izdajFakturu() {
@@ -237,8 +269,10 @@ public class FaktureController {
             return;
         }
 
-        if (!potvrdi("Izdavanje fakture",
-                "Zelite li izdati odabranu fakturu?")) {
+        if (!potvrdi(
+                "Izdavanje fakture",
+                "Želite li izdati odabranu fakturu?")) {
+
             return;
         }
 
@@ -250,7 +284,7 @@ public class FaktureController {
             osvjezi();
 
             lblPoruka.setText(uspjeh
-                    ? "Faktura je uspjesno izdata."
+                    ? "Faktura je uspješno izdata."
                     : "Faktura nije izdata.");
 
         } catch (Exception e) {
@@ -258,6 +292,7 @@ public class FaktureController {
             lblPoruka.setText(e.getMessage());
         }
     }
+
 
     @FXML
     private void stornirajFakturu() {
@@ -268,15 +303,18 @@ public class FaktureController {
             return;
         }
 
-        if (!potvrdi("Storniranje fakture",
-                "Zelite li stornirati odabranu fakturu?")) {
+        if (!potvrdi(
+                "Storniranje fakture",
+                "Želite li stornirati odabranu fakturu?")) {
+
             return;
         }
 
         try {
 
-            boolean uspjeh = fakturaService.stornirajFakturu(
-                    faktura.getFakturaId());
+            boolean uspjeh =
+                    fakturaService.stornirajFakturu(
+                            faktura.getFakturaId());
 
             osvjezi();
 
@@ -290,6 +328,7 @@ public class FaktureController {
         }
     }
 
+
     @FXML
     private void obrisiNacrt() {
 
@@ -299,20 +338,23 @@ public class FaktureController {
             return;
         }
 
-        if (!potvrdi("Brisanje nacrta",
-                "Zelite li trajno obrisati nacrt fakture?")) {
+        if (!potvrdi(
+                "Brisanje nacrta",
+                "Želite li trajno obrisati nacrt fakture?")) {
+
             return;
         }
 
         try {
 
-            boolean uspjeh = fakturaService.obrisiNacrt(
-                    faktura.getFakturaId());
+            boolean uspjeh =
+                    fakturaService.obrisiNacrt(
+                            faktura.getFakturaId());
 
             osvjezi();
 
             lblPoruka.setText(uspjeh
-                    ? "Nacrt je uspjesno obrisan."
+                    ? "Nacrt je uspješno obrisan."
                     : "Nacrt nije obrisan.");
 
         } catch (Exception e) {
@@ -321,7 +363,10 @@ public class FaktureController {
         }
     }
 
-    private boolean potvrdi(String naslov, String poruka) {
+
+    private boolean potvrdi(
+            String naslov,
+            String poruka) {
 
         Alert alert = new Alert(
                 Alert.AlertType.CONFIRMATION);
@@ -334,6 +379,7 @@ public class FaktureController {
                 .filter(ButtonType.OK::equals)
                 .isPresent();
     }
+
 
     @FXML
     private void novaFaktura() {
@@ -379,18 +425,19 @@ public class FaktureController {
                 osvjezi();
 
                 lblPoruka.setText(
-                        "Nova faktura je uspjesno sacuvana.");
+                        "Nova faktura je uspješno sačuvana.");
             }
 
         } catch (Exception e) {
 
             lblPoruka.setText(
-                    "Greska pri otvaranju forme: "
+                    "Greška pri otvaranju forme: "
                             + e.getMessage());
 
             e.printStackTrace();
         }
     }
+
 
     @FXML
     private void pregledFakture() {
@@ -398,9 +445,13 @@ public class FaktureController {
         Faktura faktura = odabranaFaktura();
 
         if (faktura != null) {
-            otvoriPostojecuFakturu(faktura, true);
+
+            otvoriPostojecuFakturu(
+                    faktura,
+                    true);
         }
     }
+
 
     @FXML
     private void izmijeniFakturu() {
@@ -410,11 +461,16 @@ public class FaktureController {
         if (faktura != null &&
                 "NACRT".equals(faktura.getStatus())) {
 
-            otvoriPostojecuFakturu(faktura, false);
+            otvoriPostojecuFakturu(
+                    faktura,
+                    false);
         }
     }
+
+
     private void otvoriPostojecuFakturu(
-            Faktura odabrana, boolean pregled) {
+            Faktura odabrana,
+            boolean pregled) {
 
         try {
 
@@ -422,9 +478,17 @@ public class FaktureController {
                     fakturaService.pronadjiFakturuPoId(
                             odabrana.getFakturaId());
 
-            if (faktura == null || (!pregled && !"NACRT".equals(faktura.getStatus()))) {
+            if (faktura == null ||
+                    (!pregled &&
+                            !"NACRT".equals(
+                                    faktura.getStatus()))) {
+
                 osvjezi();
-                lblPoruka.setText("Faktura više nije dostupna ili više nije nacrt.");
+
+                lblPoruka.setText(
+                        "Faktura više nije dostupna "
+                                + "ili više nije nacrt.");
+
                 return;
             }
 
@@ -437,7 +501,9 @@ public class FaktureController {
             NovaFakturaController controller =
                     loader.getController();
 
-            controller.ucitajFakturu(faktura, pregled);
+            controller.ucitajFakturu(
+                    faktura,
+                    pregled);
 
             Stage stage = new Stage();
 
@@ -469,13 +535,132 @@ public class FaktureController {
                 osvjezi();
 
                 lblPoruka.setText(
-                        "Faktura je uspjesno izmijenjena.");
+                        "Faktura je uspješno izmijenjena.");
             }
 
         } catch (Exception e) {
 
             lblPoruka.setText(
-                    "Greska: " + e.getMessage());
+                    "Greška: " + e.getMessage());
+
+            e.printStackTrace();
+        }
+    }
+
+
+    // INV-16 - Generisanje i cuvanje PDF fakture
+
+    @FXML
+    private void sacuvajPdf() {
+
+        Faktura odabrana = odabranaFaktura();
+
+        if (odabrana == null) {
+
+            lblPoruka.setText(
+                    "Odaberite fakturu za izvoz.");
+
+            return;
+        }
+
+        try {
+
+            new AuthorizationService().zahtijevajPermisiju(
+                    Permisija.UPRAVLJANJE_FAKTURAMA);
+
+            FileChooser fileChooser = new FileChooser();
+
+            fileChooser.setTitle(
+                    "Sačuvaj fakturu kao PDF");
+
+            fileChooser.getExtensionFilters().add(
+                    new FileChooser.ExtensionFilter(
+                            "PDF dokument (*.pdf)",
+                            "*.pdf"));
+
+            fileChooser.setInitialFileName(
+                    "Faktura-"
+                            + odabrana.getBrojFakture()
+                            + ".pdf");
+
+            File fajl = fileChooser.showSaveDialog(
+                    tabelaFaktura.getScene().getWindow());
+
+            if (fajl == null) {
+                return;
+            }
+
+            if (!fajl.getName()
+                    .toLowerCase(Locale.ROOT)
+                    .endsWith(".pdf")) {
+
+                fajl = new File(
+                        fajl.getAbsolutePath() + ".pdf");
+
+                if (fajl.exists() && !potvrdi(
+                        "Zamjena dokumenta",
+                        "Dokument već postoji. "
+                                + "Želite li ga zamijeniti?")) {
+
+                    return;
+                }
+            }
+
+            // Ucitavanje kompletne fakture sa stavkama
+
+            Faktura faktura =
+                    fakturaService.pronadjiFakturuPoId(
+                            odabrana.getFakturaId());
+
+            if (faktura == null) {
+
+                lblPoruka.setText(
+                        "Faktura nije pronađena.");
+
+                return;
+            }
+
+            // Generisanje PDF dokumenta
+
+            fakturaPdfService.sacuvaj(
+                    faktura,
+                    fajl.toPath());
+
+            lblPoruka.setText(
+                    "PDF je uspješno sačuvan: "
+                            + fajl.getAbsolutePath());
+
+            Alert alert = new Alert(
+                    Alert.AlertType.INFORMATION);
+
+            alert.setTitle("PDF faktura");
+
+            alert.setHeaderText(
+                    "Faktura je uspješno generisana.");
+
+            alert.setContentText(
+                    "Lokacija dokumenta:\n"
+                            + fajl.getAbsolutePath());
+
+            alert.showAndWait();
+
+        } catch (Exception e) {
+
+            lblPoruka.setText(
+                    "Greška pri generisanju PDF-a: "
+                            + e.getMessage());
+
+            Alert alert = new Alert(
+                    Alert.AlertType.ERROR);
+
+            alert.setTitle("Greška");
+
+            alert.setHeaderText(
+                    "Generisanje PDF fakture nije uspjelo.");
+
+            alert.setContentText(e.getMessage());
+
+            alert.showAndWait();
 
             e.printStackTrace();
         }
