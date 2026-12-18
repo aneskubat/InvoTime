@@ -32,4 +32,39 @@ public class OdjelDAO {
         }
         return odjeli;
     }
+    public List<Odjel> dohvatiZaFakturisanje()
+            throws SQLException {
+
+        auth.zahtijevajPermisiju(
+                Permisija.UPRAVLJANJE_FAKTURAMA);
+
+        String sql = """
+            SELECT odjel_id, naziv, opis, aktivan
+            FROM odjeli
+            WHERE aktivan = TRUE
+            ORDER BY naziv
+            """;
+
+        List<Odjel> odjeli = new ArrayList<>();
+
+        try (PreparedStatement ps = DatabaseConnection
+                .getInstance().getConnection()
+                .prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+
+                Odjel o = new Odjel();
+
+                o.setOdjelId(rs.getInt("odjel_id"));
+                o.setNaziv(rs.getString("naziv"));
+                o.setOpis(rs.getString("opis"));
+                o.setAktivan(rs.getBoolean("aktivan"));
+
+                odjeli.add(o);
+            }
+        }
+
+        return odjeli;
+    }
 }

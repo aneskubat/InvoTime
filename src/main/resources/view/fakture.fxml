@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ba.unze.ptf.invotime.controller.FaktureController"
+      spacing="14">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+
+        <Label text="Upravljanje fakturama"
+               style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="+ Nova faktura"
+                onAction="#novaFaktura"
+                style="-fx-background-color: #2563eb; -fx-text-fill: white;"/>
+
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <TextField fx:id="txtPretraga"
+                   promptText="Pretraga po broju fakture ili klijentu..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <ComboBox fx:id="cmbStatus"
+                  prefWidth="145"/>
+
+        <Button text="Osvježi"
+                onAction="#osvjezi"/>
+
+    </HBox>
+
+    <TableView fx:id="tabelaFaktura"
+               VBox.vgrow="ALWAYS"
+               prefHeight="400">
+
+        <columns>
+
+            <TableColumn fx:id="colBroj"
+                         text="Broj fakture"
+                         prefWidth="125"/>
+
+            <TableColumn fx:id="colKlijent"
+                         text="Klijent"
+                         prefWidth="185"/>
+
+            <TableColumn fx:id="colDatum"
+                         text="Datum izdavanja"
+                         prefWidth="120"/>
+
+            <TableColumn fx:id="colDospijece"
+                         text="Dospijeće"
+                         prefWidth="110"/>
+
+            <TableColumn fx:id="colOsnovica"
+                         text="Bez PDV-a"
+                         prefWidth="100"/>
+
+            <TableColumn fx:id="colPdv"
+                         text="PDV"
+                         prefWidth="80"/>
+
+            <TableColumn fx:id="colUkupno"
+                         text="Ukupno (KM)"
+                         prefWidth="110"/>
+
+            <TableColumn fx:id="colStatus"
+                         text="Status"
+                         prefWidth="110"/>
+
+        </columns>
+
+        <placeholder>
+            <Label text="Nema faktura za prikaz."/>
+        </placeholder>
+
+    </TableView>
+
+    <Separator/>
+
+    <FlowPane hgap="10" vgap="8">
+
+        <Button fx:id="btnPregled"
+                text="Pregled fakture"
+                onAction="#pregledFakture"
+                disable="true"/>
+
+        <Button fx:id="btnIzmijeni"
+                text="Izmijeni nacrt"
+                onAction="#izmijeniFakturu"
+                disable="true"/>
+
+        <Button fx:id="btnIzdaj"
+                text="Izdaj fakturu"
+                onAction="#izdajFakturu"
+                disable="true"
+                style="-fx-background-color: #15803d; -fx-text-fill: white;"/>
+
+        <Button fx:id="btnStorniraj"
+                text="Storniraj"
+                onAction="#stornirajFakturu"
+                disable="true"/>
+
+        <Button fx:id="btnObrisi"
+                text="Obriši nacrt"
+                onAction="#obrisiNacrt"
+                disable="true"
+                style="-fx-text-fill: #dc2626;"/>
+
+    </FlowPane>
+
+    <Label fx:id="lblPoruka"
+           wrapText="true"
+           style="-fx-text-fill: #325a85;"/>
+
+</VBox>

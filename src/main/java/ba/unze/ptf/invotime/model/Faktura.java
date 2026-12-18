@@ -26,6 +26,11 @@ public class Faktura {
     private BigDecimal pdvIznos = BigDecimal.ZERO;
     private BigDecimal ukupanIznos = BigDecimal.ZERO;
 
+    private String brojFiskalnogRacuna;
+    private LocalDate datumIsporuke;
+    private String nacinPlacanja = "VIRMAN";
+    private String klijentNaziv;
+
     private List<StavkaFakture> stavke = new ArrayList<>();
 
     public long getFakturaId() {
@@ -146,5 +151,55 @@ public class Faktura {
 
     public void setStavke(List<StavkaFakture> stavke) {
         this.stavke = stavke;
+    }
+    public String getBrojFiskalnogRacuna() {
+        return brojFiskalnogRacuna;
+    }
+
+    public void setBrojFiskalnogRacuna(String brojFiskalnogRacuna) {
+        this.brojFiskalnogRacuna = brojFiskalnogRacuna;
+    }
+
+    public LocalDate getDatumIsporuke() {
+        return datumIsporuke;
+    }
+
+    public void setDatumIsporuke(LocalDate datumIsporuke) {
+        this.datumIsporuke = datumIsporuke;
+    }
+
+    public String getNacinPlacanja() {
+        return nacinPlacanja;
+    }
+
+    public void setNacinPlacanja(String nacinPlacanja) {
+        this.nacinPlacanja = nacinPlacanja;
+    }
+    public String getPrikazniBrojFakture() {
+        if (brojFakture == null ||
+                !brojFakture.matches("\\d{4}-\\d{4}")) {
+            return brojFakture;
+        }
+
+        String[] dijelovi = brojFakture.split("-");
+
+        int redniBroj = Integer.parseInt(dijelovi[1]);
+
+        String rezultat = redniBroj + "/" + dijelovi[0];
+
+        if (brojFiskalnogRacuna != null &&
+                !brojFiskalnogRacuna.isBlank()) {
+
+            rezultat += " (BF " + brojFiskalnogRacuna + ")";
+        }
+
+        return rezultat;
+    }
+    public String getKlijentNaziv() {
+        return klijentNaziv;
+    }
+
+    public void setKlijentNaziv(String klijentNaziv) {
+        this.klijentNaziv = klijentNaziv;
     }
 }

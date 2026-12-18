@@ -10,13 +10,25 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.Locale;
+import java.util.List;
+import java.sql.SQLIntegrityConstraintViolationException;
+import ba.unze.ptf.invotime.security.AuthorizationService;
+import ba.unze.ptf.invotime.security.Permisija;
 
 public class FakturaService {
 
     private final FakturaDAO fakturaDAO = new FakturaDAO();
 
+    private final AuthorizationService authorizationService =
+            new AuthorizationService();
+
     private static final BigDecimal PDV =
             new BigDecimal("0.17");
+
+    private void provjeriPermisiju() {
+        authorizationService.zahtijevajPermisiju(
+                Permisija.UPRAVLJANJE_FAKTURAMA);
+    }
 
     public long kreirajFakturu(Faktura faktura)
             throws SQLException {
@@ -60,7 +72,8 @@ public class FakturaService {
         validirajBrojFakture(
                 faktura.getBrojFakture(),
                 faktura.getDatumIzdavanja());
-
+        validirajDodatnePodatke(faktura);
+        faktura.setStatus("NACRT");
         obracunajFakturu(faktura);
 
         try {
@@ -134,7 +147,33 @@ public class FakturaService {
                     "Faktura sa tim brojem vec postoji.");
         }
     }
+    public void validirajBrojFakture(
+            String broj,
+            LocalDate datum,
+            long fakturaId) throws SQLException {
 
+        if (broj == null ||
+                !broj.matches("\\d{4}-\\d{4}")) {
+
+            throw new IllegalArgumentException(
+                    "Broj fakture mora biti formata GGGG-BBBB.");
+        }
+
+        if (!broj.startsWith(datum.getYear() + "-")) {
+            throw new IllegalArgumentException(
+                    "Godina fakture nije ispravna.");
+        }
+
+        if (broj.endsWith("-0000")) {
+            throw new IllegalArgumentException(
+                    "Redni broj mora biti veci od nule.");
+        }
+
+        if (fakturaDAO.postojiBrojFakture(broj, fakturaId)) {
+            throw new IllegalArgumentException(
+                    "Faktura sa tim brojem vec postoji.");
+        }
+    }
     // Obracun osnovice
     public BigDecimal izracunajOsnovicu(
             BigDecimal kolicina, BigDecimal cijena) {
@@ -232,6 +271,190 @@ public class FakturaService {
         faktura.setPdvIznos(pdv);
         faktura.setUkupanIznos(ukupno);
     }
+    private void validirajDodatnePodatke(Faktura faktura) {
 
+        String bf = faktura.getBrojFiskalnogRacuna();
+
+        if (bf != null) {
+            bf = bf.trim();
+
+            if (bf.length() > 30) {
+                throw new IllegalArgumentException(
+                        "Broj fiskalnog racuna je predug.");
+            }
+
+            faktura.setBrojFiskalnogRacuna(
+                    bf.isEmpty() ? null : bf);
+        }
+
+        if (faktura.getDatumIsporuke() == null) {
+            faktura.setDatumIsporuke(
+                    faktura.getDatumIzdavanja());
+        }
+
+        String nacin = faktura.getNacinPlacanja();
+
+        if (nacin == null || nacin.isBlank()) {
+            nacin = "VIRMAN";
+        }
+
+        nacin = nacin.trim().toUpperCase(Locale.ROOT);
+
+        if (!List.of("VIRMAN", "GOTOVINA", "KARTICA")
+                .contains(nacin)) {
+
+            throw new IllegalArgumentException(
+                    "Neispravan nacin placanja.");
+        }
+
+        faktura.setNacinPlacanja(nacin);
+    }
+    public List<Faktura> pronadjiSveFakture()
+            throws SQLException {
+
+        provjeriPermisiju();
+
+        return fakturaDAO.pronadjiSveFakture();
+    }
+
+    public Faktura pronadjiFakturuPoId(long fakturaId)
+            throws SQLException {
+
+        provjeriPermisiju();
+
+        Faktura faktura =
+                fakturaDAO.pronadjiFakturuPoId(fakturaId);
+
+        if (faktura == null) {
+            throw new IllegalArgumentException(
+                    "Faktura nije pronadjena.");
+        }
+
+        return faktura;
+    }
+    public boolean azurirajFakturu(Faktura faktura)
+            throws SQLException {
+
+        provjeriPermisiju();
+
+        if (faktura == null || faktura.getFakturaId() <= 0) {
+            throw new IllegalArgumentException(
+                    "Faktura nije ispravna.");
+        }
+
+        Faktura postojeca = pronadjiFakturuPoId(
+                faktura.getFakturaId());
+
+        if (!"NACRT".equals(postojeca.getStatus())) {
+            throw new IllegalArgumentException(
+                    "Samo nacrt fakture moze biti izmijenjen.");
+        }
+
+        if (faktura.getDatumIzdavanja() == null ||
+                faktura.getDatumDospijeca() == null) {
+
+            throw new IllegalArgumentException(
+                    "Datumi fakture su obavezni.");
+        }
+
+        if (faktura.getDatumDospijeca()
+                .isBefore(faktura.getDatumIzdavanja())) {
+
+            throw new IllegalArgumentException(
+                    "Datum dospijeca nije ispravan.");
+        }
+
+        if (faktura.getKlijentId() <= 0 ||
+                faktura.getOdjelId() <= 0) {
+
+            throw new IllegalArgumentException(
+                    "Nedostaju obavezni podaci fakture.");
+        }
+
+        validirajBrojFakture(
+                faktura.getBrojFakture(),
+                faktura.getDatumIzdavanja(),
+                faktura.getFakturaId());
+
+        validirajDodatnePodatke(faktura);
+
+        obracunajFakturu(faktura);
+
+        try {
+            return fakturaDAO.azurirajFakturu(faktura);
+
+        } catch (SQLIntegrityConstraintViolationException e) {
+
+            if (e.getErrorCode() == 1062 &&
+                    fakturaDAO.postojiBrojFakture(
+                            faktura.getBrojFakture(),
+                            faktura.getFakturaId())) {
+
+                throw new IllegalArgumentException(
+                        "Broj fakture vec postoji.", e);
+            }
+
+            throw e;
+        }
+    }
+    public boolean izdajFakturu(long fakturaId)
+            throws SQLException {
+
+        provjeriPermisiju();
+
+        Faktura faktura = pronadjiFakturuPoId(fakturaId);
+
+        if (!"NACRT".equals(faktura.getStatus())) {
+            throw new IllegalArgumentException(
+                    "Samo nacrt moze biti izdat.");
+        }
+
+        if (faktura.getStavke().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Faktura mora imati najmanje jednu stavku.");
+        }
+
+        return fakturaDAO.izdajFakturu(fakturaId);
+    }
+    public boolean obrisiNacrt(long fakturaId)
+            throws SQLException {
+
+        provjeriPermisiju();
+
+        Faktura faktura = pronadjiFakturuPoId(fakturaId);
+
+        if (!"NACRT".equals(faktura.getStatus())) {
+            throw new IllegalArgumentException(
+                    "Samo nacrt fakture moze biti obrisan.");
+        }
+
+        return fakturaDAO.obrisiNacrt(fakturaId);
+    }
+    public boolean stornirajFakturu(long fakturaId)
+            throws SQLException {
+
+        provjeriPermisiju();
+
+        Faktura faktura = pronadjiFakturuPoId(fakturaId);
+
+        if (!"IZDATA".equals(faktura.getStatus())) {
+            throw new IllegalArgumentException(
+                    "Samo izdata faktura moze biti stornirana.");
+        }
+
+        if (fakturaDAO.imaUplate(fakturaId)) {
+            throw new IllegalArgumentException(
+                    "Faktura ima evidentirane uplate.");
+        }
+
+        return fakturaDAO.stornirajFakturu(fakturaId);
+    }
+    public int pronadjiAktivnuFirmuId()
+            throws SQLException {
+
+        provjeriPermisiju();
+
+        return fakturaDAO.pronadjiAktivnuFirmuId();
+    }
 
 }
