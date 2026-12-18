@@ -9,23 +9,30 @@
       spacing="14">
 
     <padding>
-        <Insets top="20" right="20" bottom="20" left="20"/>
+        <Insets top="20"
+                right="20"
+                bottom="20"
+                left="20"/>
     </padding>
 
-    <HBox alignment="CENTER_LEFT" spacing="10">
+    <HBox alignment="CENTER_LEFT"
+          spacing="10">
 
         <Label text="Upravljanje fakturama"
-               style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+               style="-fx-font-size: 22px;
+                      -fx-font-weight: bold;"/>
 
         <Region HBox.hgrow="ALWAYS"/>
 
         <Button text="+ Nova faktura"
                 onAction="#novaFaktura"
-                style="-fx-background-color: #2563eb; -fx-text-fill: white;"/>
+                style="-fx-background-color: #2563eb;
+                       -fx-text-fill: white;"/>
 
     </HBox>
 
-    <HBox spacing="10" alignment="CENTER_LEFT">
+    <HBox spacing="10"
+          alignment="CENTER_LEFT">
 
         <TextField fx:id="txtPretraga"
                    promptText="Pretraga po broju fakture ili klijentu..."
@@ -80,19 +87,30 @@
         </columns>
 
         <placeholder>
+
             <Label text="Nema faktura za prikaz."/>
+
         </placeholder>
 
     </TableView>
 
     <Separator/>
 
-    <FlowPane hgap="10" vgap="8">
+    <FlowPane hgap="10"
+              vgap="8">
 
         <Button fx:id="btnPregled"
                 text="Pregled fakture"
                 onAction="#pregledFakture"
                 disable="true"/>
+
+        <Button fx:id="btnPdf"
+                text="Sačuvaj PDF"
+                onAction="#sacuvajPdf"
+                disable="true"
+                style="-fx-background-color: #dc2626;
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;"/>
 
         <Button fx:id="btnIzmijeni"
                 text="Izmijeni nacrt"
@@ -103,7 +121,8 @@
                 text="Izdaj fakturu"
                 onAction="#izdajFakturu"
                 disable="true"
-                style="-fx-background-color: #15803d; -fx-text-fill: white;"/>
+                style="-fx-background-color: #15803d;
+                       -fx-text-fill: white;"/>
 
         <Button fx:id="btnStorniraj"
                 text="Storniraj"
