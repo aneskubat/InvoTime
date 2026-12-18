@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ba.unze.ptf.invotime.controller.NovaFakturaController"
+            prefWidth="1000" prefHeight="800">
+
+    <center>
+        <ScrollPane fitToWidth="true">
+
+            <VBox spacing="14">
+
+                <padding>
+                    <Insets top="20" right="20"
+                            bottom="20" left="20"/>
+                </padding>
+
+                <Label fx:id="lblNaslov"
+                       text="Kreiranje nove fakture"
+                       style="-fx-font-size: 22px;
+                              -fx-font-weight: bold;"/>
+
+                <Separator/>
+
+                <Label text="Osnovni podaci fakture"
+                       style="-fx-font-size: 16px;
+                              -fx-font-weight: bold;"/>
+
+                <GridPane hgap="12" vgap="10">
+
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="145"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="145"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Broj fakture:"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="0"/>
+
+                    <TextField fx:id="txtBrojFakture"
+                               GridPane.rowIndex="0"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="BF broj:"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="2"/>
+
+                    <TextField fx:id="txtBf"
+                               GridPane.rowIndex="0"
+                               GridPane.columnIndex="3"/>
+
+                    <Label text="Klijent:"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="0"/>
+
+                    <ComboBox fx:id="cmbKlijent"
+                              maxWidth="Infinity"
+                              GridPane.rowIndex="1"
+                              GridPane.columnIndex="1"/>
+
+                    <Label text="Odjel:"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="2"/>
+
+                    <ComboBox fx:id="cmbOdjel"
+                              maxWidth="Infinity"
+                              GridPane.rowIndex="1"
+                              GridPane.columnIndex="3"/>
+
+                    <Label text="Datum izdavanja:"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="0"/>
+
+                    <DatePicker fx:id="dpIzdavanje"
+                                maxWidth="Infinity"
+                                GridPane.rowIndex="2"
+                                GridPane.columnIndex="1"/>
+
+                    <Label text="Datum isporuke:"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="2"/>
+
+                    <DatePicker fx:id="dpIsporuka"
+                                maxWidth="Infinity"
+                                GridPane.rowIndex="2"
+                                GridPane.columnIndex="3"/>
+
+                    <Label text="Datum dospijeća:"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="0"/>
+
+                    <DatePicker fx:id="dpDospijece"
+                                maxWidth="Infinity"
+                                GridPane.rowIndex="3"
+                                GridPane.columnIndex="1"/>
+
+                    <Label text="Način plaćanja:"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="2"/>
+
+                    <ComboBox fx:id="cmbNacinPlacanja"
+                              maxWidth="Infinity"
+                              GridPane.rowIndex="3"
+                              GridPane.columnIndex="3"/>
+
+                </GridPane>
+
+                <Separator/>
+
+                <Label text="Stavke fakture"
+                       style="-fx-font-size: 16px;
+                              -fx-font-weight: bold;"/>
+
+                <Label text="Odaberi artikal ili uslugu:"/>
+
+                <ComboBox fx:id="cmbArtikal"
+                          maxWidth="Infinity"
+                          promptText="Odaberite artikal ili uslugu"/>
+
+                <Label text="Naziv stavke:"/>
+
+                <TextField fx:id="txtNazivStavke"/>
+
+                <Label text="Opis stavke:"/>
+
+                <TextArea fx:id="txtOpisStavke"
+                          prefRowCount="2"
+                          wrapText="true"/>
+
+                <GridPane hgap="12" vgap="8">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                    </columnConstraints>
+
+                    <Label text="Jedinica mjere"
+                           GridPane.columnIndex="0"/>
+
+                    <Label text="Količina"
+                           GridPane.columnIndex="1"/>
+
+                    <Label text="Cijena bez PDV-a"
+                           GridPane.columnIndex="2"/>
+
+                    <Label text="PDV (%)"
+                           GridPane.columnIndex="3"/>
+
+                    <TextField fx:id="txtJedinica"
+                               text="kom"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="0"/>
+
+                    <TextField fx:id="txtKolicina"
+                               text="1"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="1"/>
+
+                    <TextField fx:id="txtCijena"
+                               promptText="0.00"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="2"/>
+
+                    <TextField fx:id="txtPdv"
+                               text="17.00"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="3"/>
+
+                </GridPane>
+
+                <HBox spacing="10">
+
+                    <Button fx:id="btnDodajStavku"
+                            text="+ Dodaj stavku"
+                            onAction="#dodajStavku"
+                            style="-fx-background-color: #2563eb;
+                                   -fx-text-fill: white;"/>
+
+                    <Button fx:id="btnIzmijeniStavku"
+                            text="Izmijeni stavku"
+                            onAction="#izmijeniStavku"/>
+
+                    <Button fx:id="btnUkloniStavku"
+                            text="Ukloni stavku"
+                            onAction="#ukloniStavku"/>
+
+                    <Button fx:id="btnOcistiStavku"
+                            text="Očisti polja"
+                            onAction="#ocistiStavku"/>
+
+                </HBox>
+
+                <TableView fx:id="tabelaStavki"
+                           prefHeight="230">
+
+                    <columns>
+
+                        <TableColumn fx:id="colRedniBroj"
+                                     text="R.br."
+                                     prefWidth="45"/>
+
+                        <TableColumn fx:id="colNaziv"
+                                     text="Naziv"
+                                     prefWidth="230"/>
+
+                        <TableColumn fx:id="colJedinica"
+                                     text="Jed. mjere"
+                                     prefWidth="80"/>
+
+                        <TableColumn fx:id="colKolicina"
+                                     text="Količina"
+                                     prefWidth="80"/>
+
+                        <TableColumn fx:id="colCijena"
+                                     text="Cijena"
+                                     prefWidth="100"/>
+
+                        <TableColumn fx:id="colOsnovica"
+                                     text="Bez PDV-a"
+                                     prefWidth="100"/>
+
+                        <TableColumn fx:id="colPdv"
+                                     text="PDV"
+                                     prefWidth="90"/>
+
+                        <TableColumn fx:id="colUkupno"
+                                     text="Ukupno"
+                                     prefWidth="100"/>
+
+                    </columns>
+
+                    <placeholder>
+                        <Label text="Nema dodanih stavki."/>
+                    </placeholder>
+
+                </TableView>
+
+                <VBox spacing="8" alignment="CENTER_RIGHT">
+
+                    <HBox alignment="CENTER_RIGHT"
+                          spacing="15">
+
+                        <Label text="Ukupno bez PDV-a:"/>
+
+                        <Label fx:id="lblOsnovica"
+                               text="0.00 KM"
+                               style="-fx-font-weight: bold;"/>
+
+                    </HBox>
+
+                    <HBox alignment="CENTER_RIGHT"
+                          spacing="15">
+
+                        <Label text="PDV:"/>
+
+                        <Label fx:id="lblPdv"
+                               text="0.00 KM"
+                               style="-fx-font-weight: bold;"/>
+
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox alignment="CENTER_RIGHT"
+                          spacing="15">
+
+                        <Label text="UKUPNO:"
+                               style="-fx-font-size: 18px;
+                                      -fx-font-weight: bold;"/>
+
+                        <Label fx:id="lblUkupno"
+                               text="0.00 KM"
+                               style="-fx-font-size: 24px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #15803d;"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <Separator/>
+
+                <Label text="Napomena:"/>
+
+                <TextArea fx:id="txtNapomena"
+                          prefRowCount="2"
+                          wrapText="true"/>
+
+                <Label fx:id="lblPoruka"
+                       wrapText="true"
+                       style="-fx-text-fill: #325a85;"/>
+
+            </VBox>
+
+        </ScrollPane>
+
+    </center>
+
+    <bottom>
+
+        <HBox spacing="12" alignment="CENTER_RIGHT"
+              style="-fx-background-color: #f5f7fa;">
+
+            <padding>
+                <Insets top="15" right="20"
+                        bottom="15" left="20"/>
+            </padding>
+
+            <Button text="Odustani"
+                    onAction="#odustani"/>
+
+            <Button fx:id="btnSacuvaj"
+                    text="Sačuvaj nacrt"
+                    onAction="#sacuvajFakturu"
+                    style="-fx-background-color: #2563eb;
+                           -fx-text-fill: white;"/>
+
+        </HBox>
+
+    </bottom>
+
+</BorderPane>
