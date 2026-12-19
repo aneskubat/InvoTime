@@ -183,3 +183,61 @@
     -fx-text-fill: #64748b;
     -fx-font-size: 12px;
 }
+
+/* INV-18: evidencija radnog vremena (Sve smjene i korekcije) */
+.smjene-zaglavlje {
+    -fx-spacing: 4;
+    -fx-padding: 0 0 10 0;
+}
+
+.smjene-filteri {
+    -fx-hgap: 8;
+    -fx-vgap: 8;
+    -fx-alignment: center-left;
+}
+
+.smjene-korekcija {
+    -fx-spacing: 16;
+}
+
+.na-poslu-brojac {
+    -fx-background-color: #dcfce7;
+    -fx-background-radius: 12;
+    -fx-padding: 3 10 3 10;
+    -fx-text-fill: #166534;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell.red-na-poslu {
+    -fx-background-color: #f0fdf4;
+}
+
+.table-row-cell.red-na-poslu:selected {
+    -fx-background-color: -fx-selection-bar;
+}
+
+.table-cell.stanje-na-poslu {
+    -fx-text-fill: #15803d;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected .table-cell.stanje-na-poslu {
+    -fx-text-fill: white;
+}
+
+.table-row-cell.red-bez-odjave {
+    -fx-background-color: #fffbeb;
+}
+
+.table-row-cell.red-bez-odjave:selected {
+    -fx-background-color: -fx-selection-bar;
+}
+
+.table-cell.stanje-bez-odjave {
+    -fx-text-fill: #b45309;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected .table-cell.stanje-bez-odjave {
+    -fx-text-fill: white;
+}
