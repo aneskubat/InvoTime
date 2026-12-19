@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="ba.unze.ptf.invotime.controller.SveSmjeneController">
+    <top>
+        <VBox styleClass="smjene-zaglavlje">
+            <HBox styleClass="crud-traka">
+                <Label fx:id="naPosluBrojac" styleClass="na-poslu-brojac"/>
+                <Label text="Prijave i odjave radnika, filtriranje i korekcije vremena" styleClass="crud-napomena"
+                       HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="Osvježi" onAction="#osvjezi"/>
+            </HBox>
+            <FlowPane styleClass="smjene-filteri">
+                <Label text="Od"/>
+                <DatePicker fx:id="datumOd" prefWidth="130"/>
+                <Label text="Do"/>
+                <DatePicker fx:id="datumDo" prefWidth="130"/>
+                <Button text="Danas" onAction="#danas"/>
+                <ComboBox fx:id="zaposlenik" promptText="Svi radnici" prefWidth="170"/>
+                <ComboBox fx:id="odjel" promptText="Svi odjeli" prefWidth="170"/>
+                <CheckBox fx:id="samoNaPoslu" text="Samo bez odjave"/>
+                <Button text="Poništi filtere" onAction="#ponistiFiltere"/>
+            </FlowPane>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tabela" prefHeight="300">
+            <columns>
+                <TableColumn fx:id="colStanje" text="Stanje" prefWidth="150"/>
+                <TableColumn fx:id="colZaposlenik" text="Radnik" prefWidth="140"/>
+                <TableColumn fx:id="colOdjel" text="Odjel" prefWidth="135"/>
+                <TableColumn fx:id="colDolazak" text="Dolazak (Check-In)" prefWidth="135"/>
+                <TableColumn fx:id="colOdlazak" text="Odlazak (Check-Out)" prefWidth="135"/>
+                <TableColumn fx:id="colTrajanje" text="Trajanje" prefWidth="95"/>
+                <TableColumn fx:id="colNacin" text="Način (dol. / odl.)" prefWidth="115"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="90"/>
+                <TableColumn fx:id="colKorekcije" text="Korekcije" prefWidth="75"/>
+            </columns>
+            <placeholder>
+                <Label text="Nema smjena za odabrane filtere."/>
+            </placeholder>
+        </TableView>
+    </center>
+    <bottom>
+        <VBox styleClass="crud-forma">
+            <Label fx:id="ukupno" styleClass="crud-napomena"/>
+            <HBox styleClass="smjene-korekcija">
+                <VBox styleClass="crud-forma" HBox.hgrow="ALWAYS">
+                    <Label text="Korekcija odabrane smjene" styleClass="crud-forma-naslov"/>
+                    <Label fx:id="odabranaSmjena" wrapText="true" styleClass="crud-napomena"/>
+                    <GridPane fx:id="formaKorekcije" hgap="8" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints prefWidth="120"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                            <ColumnConstraints prefWidth="110"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Koriguje se *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="tipKorekcije" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Datum *" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <DatePicker fx:id="datumKorekcije" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                        <Label text="Vrijeme (HH:mm) *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="vrijemeKorekcije" promptText="npr. 16:30" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Razlog izmjene *" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextArea fx:id="razlog" prefRowCount="2" wrapText="true"
+                                  promptText="npr. Radnik zaboravio prisloniti karticu pri odlasku"
+                                  GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+                    </GridPane>
+                    <HBox spacing="10">
+                        <Button fx:id="btnKoriguj" text="Sačuvaj korekciju" onAction="#koriguj"/>
+                        <Button text="Očisti" onAction="#ocisti"/>
+                    </HBox>
+                </VBox>
+                <VBox styleClass="crud-forma" prefWidth="330">
+                    <Label text="Historija korekcija" styleClass="crud-forma-naslov"/>
+                    <ListView fx:id="historija" prefHeight="150"/>
+                </VBox>
+            </HBox>
+            <Label fx:id="poruka" wrapText="true" styleClass="crud-poruka"/>
+        </VBox>
+    </bottom>
+</BorderPane>
