@@ -57,12 +57,13 @@ class EkranTest {
 
     @Test
     void radnikVidiSamoSvojProfil() {
-        assertEquals(EnumSet.of(Ekran.DASHBOARD, Ekran.MOJE_SMJENE, Ekran.POSTAVKE), dostupniZa("RADNIK"));
+        assertEquals(EnumSet.of(Ekran.DASHBOARD, Ekran.NFC_TERMINAL, Ekran.MOJE_SMJENE, Ekran.POSTAVKE),
+                dostupniZa("RADNIK"));
     }
 
     @Test
     void racunovodjaVidiProfilIFakturisanjeAliNeAdministraciju() {
-        assertEquals(EnumSet.of(Ekran.DASHBOARD, Ekran.MOJE_SMJENE, Ekran.POSTAVKE,
+        assertEquals(EnumSet.of(Ekran.DASHBOARD, Ekran.NFC_TERMINAL, Ekran.MOJE_SMJENE, Ekran.POSTAVKE,
                         Ekran.KLIJENTI, Ekran.ARTIKLI, Ekran.FAKTURE, Ekran.IZVJESTAJI),
                 dostupniZa("RACUNOVODJA"));
     }

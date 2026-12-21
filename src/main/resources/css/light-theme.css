@@ -241,3 +241,153 @@
 .table-row-cell:selected .table-cell.stanje-bez-odjave {
     -fx-text-fill: white;
 }
+
+/* INV-17: NFC Terminal (Kiosk za Check-In / Check-Out) */
+.nfc-terminal-root {
+    -fx-padding: 0;
+}
+
+.nfc-status-traka {
+    -fx-padding: 14 20 14 20;
+}
+
+.nfc-sat {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.nfc-datum {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748b;
+}
+
+.nfc-citac-bedz {
+    -fx-background-radius: 12;
+    -fx-padding: 4 12 4 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.nfc-citac-bedz.citac-povezan {
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #166534;
+}
+
+.nfc-citac-bedz.citac-fallback {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #92400e;
+}
+
+.nfc-panel {
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-width: 2;
+    -fx-min-height: 175;
+}
+
+.nfc-stanje-idle {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+}
+
+.nfc-stanje-checkin {
+    -fx-background-color: #f0fdf4;
+    -fx-border-color: #22c55e;
+}
+
+.nfc-stanje-checkout {
+    -fx-background-color: #eff6ff;
+    -fx-border-color: #3b82f6;
+}
+
+.nfc-stanje-odbijeno {
+    -fx-background-color: #fef2f2;
+    -fx-border-color: #ef4444;
+}
+
+.nfc-akcija-bedz {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+    -fx-background-color: rgba(15, 23, 42, 0.06);
+    -fx-background-radius: 10;
+    -fx-padding: 4 12 4 12;
+}
+
+.nfc-stanje-checkin .nfc-akcija-bedz {
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #166534;
+}
+
+.nfc-stanje-checkout .nfc-akcija-bedz {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #1d4ed8;
+}
+
+.nfc-stanje-odbijeno .nfc-akcija-bedz {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #b91c1c;
+}
+
+.nfc-radnik-ime {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.nfc-detalji {
+    -fx-font-size: 15px;
+    -fx-text-fill: #334155;
+    -fx-text-alignment: center;
+}
+
+.nfc-trajanje {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1d4ed8;
+    -fx-padding: 4 0 0 0;
+}
+
+.nfc-upozorenje {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b45309;
+    -fx-background-color: #fffbeb;
+    -fx-background-radius: 8;
+    -fx-padding: 6 12 6 12;
+}
+
+.nfc-primarno-dugme {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.nfc-primarno-dugme:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.table-cell.rezultat-checkin {
+    -fx-text-fill: #15803d;
+    -fx-font-weight: bold;
+}
+
+.table-cell.rezultat-checkout {
+    -fx-text-fill: #1d4ed8;
+    -fx-font-weight: bold;
+}
+
+.table-cell.rezultat-odbijeno {
+    -fx-text-fill: #b91c1c;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected .table-cell.rezultat-checkin,
+.table-row-cell:selected .table-cell.rezultat-checkout,
+.table-row-cell:selected .table-cell.rezultat-odbijeno {
+    -fx-text-fill: white;
+}
