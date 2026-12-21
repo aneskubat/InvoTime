@@ -48,6 +48,8 @@ public class MainLayoutController {
     @FXML
     private StackPane sadrzaj;
 
+    private AutoCloseable aktivniKontroler;
+
     @FXML
     private void initialize() {
         Korisnik korisnik = SessionManager.getInstance().getPrijavljeniKorisnik();
@@ -70,6 +72,7 @@ public class MainLayoutController {
 
     /** Ucitava odabrani ekran u centralni dio i oznacava njegovo dugme u meniju. */
     public void prikazi(Ekran ekran) {
+        zatvoriAktivniEkran();
         naslovEkrana.setText(ekran.getNaslov());
         sadrzaj.getChildren().setAll(ucitaj(ekran));
         oznaciAktivnoDugme(ekran);
@@ -77,6 +80,7 @@ public class MainLayoutController {
 
     @FXML
     private void onOdjava() {
+        zatvoriAktivniEkran();
         SessionManager.getInstance().odjavi();
         try {
             Parent root = FXMLLoader.load(MainLayoutController.class.getResource(LOGIN_PUTANJA));
@@ -119,9 +123,27 @@ public class MainLayoutController {
             return poruka(ekran.porukaUIzradi());
         }
         try {
-            return FXMLLoader.load(Ekran.class.getResource(ekran.getFxmlPutanja()));
+            FXMLLoader loader = new FXMLLoader(Ekran.class.getResource(ekran.getFxmlPutanja()));
+            Node view = loader.load();
+            Object kontroler = loader.getController();
+            if (kontroler instanceof AutoCloseable closeable) {
+                aktivniKontroler = closeable;
+            }
+            return view;
         } catch (IOException e) {
             return poruka("Greška pri učitavanju ekrana \"" + ekran.getNaslov() + "\": " + e.getMessage());
+        }
+    }
+
+    private void zatvoriAktivniEkran() {
+        if (aktivniKontroler != null) {
+            try {
+                aktivniKontroler.close();
+            } catch (Exception ignored) {
+                // Sigurno zatvaranje resursa ekrana (npr. NFC citac i animacije)
+            } finally {
+                aktivniKontroler = null;
+            }
         }
     }
 

@@ -35,6 +35,8 @@
                         <Label text="MOJ PROFIL" styleClass="meni-sekcija-naslov"/>
                         <Button text="Dashboard" userData="DASHBOARD" onAction="#onMeniKlik"
                                 styleClass="meni-dugme" maxWidth="Infinity"/>
+                        <Button text="NFC Terminal" userData="NFC_TERMINAL" onAction="#onMeniKlik"
+                                styleClass="meni-dugme" maxWidth="Infinity"/>
                         <Button text="Moje smjene" userData="MOJE_SMJENE" onAction="#onMeniKlik"
                                 styleClass="meni-dugme" maxWidth="Infinity"/>
                         <Button text="Postavke" userData="POSTAVKE" onAction="#onMeniKlik"
