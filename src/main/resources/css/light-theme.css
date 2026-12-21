@@ -391,3 +391,80 @@
 .table-row-cell:selected .table-cell.rezultat-odbijeno {
     -fx-text-fill: white;
 }
+
+/* INV-23: Backup i restore MySQL baze podataka */
+.backup-root {
+    -fx-padding: 0;
+}
+
+.backup-kartica {
+    -fx-min-height: 155;
+    -fx-padding: 18 20 18 20;
+}
+
+.backup-kartica-naslov {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.backup-opis {
+    -fx-font-size: 13px;
+    -fx-text-fill: #475569;
+}
+
+.backup-opasno-dugme {
+    -fx-background-color: #b91c1c;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.backup-opasno-dugme:hover {
+    -fx-background-color: #991b1b;
+}
+
+.backup-status {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+    -fx-padding: 12 16 12 16;
+}
+
+.backup-status-info {
+    -fx-background-color: #eff6ff;
+    -fx-border-color: #93c5fd;
+}
+
+.backup-status-uspjeh {
+    -fx-background-color: #f0fdf4;
+    -fx-border-color: #4ade80;
+}
+
+.backup-status-greska {
+    -fx-background-color: #fef2f2;
+    -fx-border-color: #f87171;
+}
+
+.backup-status-tekst {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.table-cell.backup-celija-uspjesno {
+    -fx-text-fill: #15803d;
+    -fx-font-weight: bold;
+}
+
+.table-cell.backup-celija-neuspjesno {
+    -fx-text-fill: #b91c1c;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected .table-cell.backup-celija-uspjesno,
+.table-row-cell:selected .table-cell.backup-celija-neuspjesno {
+    -fx-text-fill: white;
+}
