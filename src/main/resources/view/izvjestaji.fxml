@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ba.unze.ptf.invotime.controller.IzvjestajiController"
+      spacing="18"
+      styleClass="backup-root">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <VBox spacing="6">
+        <Label text="Mjesečni izvještaj radnih sati"
+               styleClass="dashboard-naslov"/>
+
+        <Label text="Generisanje PDF izvještaja za obračun plata zaposlenika."
+               styleClass="dashboard-podnaslov"/>
+    </VBox>
+
+    <VBox spacing="12" styleClass="kartica">
+
+        <Label text="Parametri izvještaja"
+               styleClass="crud-forma-naslov"/>
+
+        <HBox spacing="12">
+
+            <VBox spacing="5">
+                <Label text="Mjesec"/>
+                <ComboBox fx:id="cmbMjesec"
+                          prefWidth="160"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Godina"/>
+                <ComboBox fx:id="cmbGodina"
+                          prefWidth="120"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Odjel"/>
+                <ComboBox fx:id="cmbOdjel"
+                          promptText="Svi odjeli"
+                          prefWidth="200"/>
+            </VBox>
+
+        </HBox>
+
+        <Button text="Generiši mjesečni PDF izvještaj"
+                onAction="#generisi"
+                styleClass="nfc-primarno-dugme"/>
+
+        <Label fx:id="lblStatus"
+               text="Odaberi parametre izvještaja."
+               wrapText="true"
+               styleClass="crud-poruka"/>
+
+    </VBox>
+
+    <VBox spacing="10" styleClass="kartica"
+          VBox.vgrow="ALWAYS">
+
+        <Label text="Pregled obračuna zaposlenika"
+               styleClass="crud-forma-naslov"/>
+
+        <TableView fx:id="tabela"
+                   VBox.vgrow="ALWAYS"
+                   prefHeight="420">
+
+            <columns>
+
+                <TableColumn fx:id="colZaposlenik"
+                             text="Zaposlenik"
+                             prefWidth="165"/>
+
+                <TableColumn fx:id="colOdjel"
+                             text="Odjel"
+                             prefWidth="115"/>
+
+                <TableColumn fx:id="colDani"
+                             text="Radni dani"
+                             prefWidth="85"/>
+
+                <TableColumn fx:id="colRedovni"
+                             text="Redovni sati"
+                             prefWidth="125"/>
+
+                <TableColumn fx:id="colPrekovremeni"
+                             text="Prekovremeni sati"
+                             prefWidth="145"/>
+
+                <TableColumn fx:id="colUkupno"
+                             text="Ukupno sati"
+                             prefWidth="125"/>
+
+            </columns>
+
+            <placeholder>
+                <Label text="Nema podataka za prikaz."/>
+            </placeholder>
+
+        </TableView>
+
+    </VBox>
+
+</VBox>
