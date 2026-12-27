@@ -4,6 +4,7 @@ import ba.unze.ptf.invotime.dao.KlijentDAO;
 import ba.unze.ptf.invotime.model.Klijent;
 import ba.unze.ptf.invotime.security.AuthorizationService;
 import ba.unze.ptf.invotime.security.Permisija;
+import ba.unze.ptf.invotime.util.TabelaFilter;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -12,7 +13,6 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.sql.SQLException;
-import java.util.Locale;
 
 public class KlijentiController {
     @FXML private TableView<Klijent> tabela;
@@ -20,6 +20,7 @@ public class KlijentiController {
     @FXML private TableColumn<Klijent, String> colNaziv, colGrad, colDrzava, colJib, colPdv, colEmail;
     @FXML private TableColumn<Klijent, String> colStatus;
     @FXML private TextField pretraga, naziv, adresa, grad, drzava, jib, pdv, email, telefon;
+    @FXML private ComboBox<String> filterStatus;
     @FXML private Label poruka;
     @FXML private Button btnAktivnost;
     private final KlijentDAO dao = new KlijentDAO();
@@ -48,28 +49,17 @@ public class KlijentiController {
                 )
         );
 
-        filtrirane = new FilteredList<>(stavke, k -> true);
-        tabela.setItems(filtrirane);
+        filterStatus.getItems().setAll(TabelaFilter.SVI_STATUSI, TabelaFilter.AKTIVAN, TabelaFilter.NEAKTIVAN);
+        filterStatus.setValue(TabelaFilter.SVI_STATUSI);
 
-        pretraga.textProperty().addListener((o, old, value) -> {
-            String q = value == null
-                    ? ""
-                    : value.toLowerCase(Locale.ROOT).trim();
-
-            filtrirane.setPredicate(k ->
-                    q.isEmpty()
-                            || sadrzi(k.getNaziv(), q)
-                            || sadrzi(k.getGrad(), q)
-                            || sadrzi(k.getJib(), q)
-            );
-        });
+        filtrirane = TabelaFilter.povezi(tabela, stavke);
+        pretraga.textProperty().addListener((o, old, value) -> filtriraj());
+        filterStatus.valueProperty().addListener((o, old, value) -> filtriraj());
 
         // Dugme je onemogućeno dok klijent nije odabran
         btnAktivnost.setDisable(true);
 
-        tabela.getSelectionModel()
-                .selectedItemProperty()
-                .addListener((o, old, value) -> {
+        TabelaFilter.naOdabir(tabela, value -> {
 
                     // Postojeća funkcionalnost popunjavanja forme
                     popuni(value);
@@ -93,7 +83,21 @@ public class KlijentiController {
     }
 
 
-    private static boolean sadrzi(String s, String q) { return s != null && s.toLowerCase(Locale.ROOT).contains(q); }
+    private void filtriraj() {
+        String upit = pretraga.getText();
+        String status = filterStatus.getValue();
+        TabelaFilter.primijeni(tabela, filtrirane, k -> odgovara(k, upit, status));
+    }
+
+    static boolean odgovara(Klijent k, String upit, String status) {
+        return TabelaFilter.izbor(status, TabelaFilter.aktivnost(k.isAktivan()))
+                && TabelaFilter.tekst(upit, k.getNaziv(), k.getGrad(), k.getJib(), k.getPdvBroj(), k.getEmail());
+    }
+
+    @FXML private void ponistiFiltere() {
+        pretraga.clear();
+        filterStatus.setValue(TabelaFilter.SVI_STATUSI);
+    }
 
     @FXML private void osvjezi() {
         try {
@@ -186,15 +190,23 @@ public class KlijentiController {
 
 
     @FXML private void ocisti() {
-        odabrani = null;
         tabela.getSelectionModel().clearSelection();
+        ocistiPolja();
+    }
+
+    private void ocistiPolja() {
+        odabrani = null;
         for (TextField f : new TextField[] {naziv, adresa, grad, jib, pdv, email, telefon}) f.clear();
         drzava.setText("Bosna i Hercegovina");
     }
 
     private void popuni(Klijent k) {
+        // Kad se odabir izgubi (npr. filter sakrije red), forma se prazni da Sacuvaj ne doda duplikat
+        if (k == null) {
+            ocistiPolja();
+            return;
+        }
         odabrani = k;
-        if (k == null) return;
         naziv.setText(k.getNaziv()); adresa.setText(k.getAdresa()); grad.setText(k.getGrad());
         drzava.setText(k.getDrzava()); jib.setText(k.getJib()); pdv.setText(k.getPdvBroj());
         email.setText(k.getEmail()); telefon.setText(k.getTelefon());

@@ -35,7 +35,7 @@
           alignment="CENTER_LEFT">
 
         <TextField fx:id="txtPretraga"
-                   promptText="Pretraga po broju fakture ili klijentu..."
+                   promptText="Pretraga po broju fakture, klijentu, JIB-u ili statusu..."
                    HBox.hgrow="ALWAYS"/>
 
         <ComboBox fx:id="cmbStatus"
@@ -45,6 +45,27 @@
                 onAction="#osvjezi"/>
 
     </HBox>
+
+    <FlowPane styleClass="smjene-filteri">
+
+        <Label text="Izdata od"/>
+
+        <DatePicker fx:id="dpDatumOd"
+                    prefWidth="130"/>
+
+        <Label text="do"/>
+
+        <DatePicker fx:id="dpDatumDo"
+                    prefWidth="130"/>
+
+        <ComboBox fx:id="cmbFilterOdjel"
+                  promptText="Svi odjeli"
+                  prefWidth="180"/>
+
+        <Button text="Poništi filtere"
+                onAction="#ponistiFiltere"/>
+
+    </FlowPane>
 
     <TableView fx:id="tabelaFaktura"
                VBox.vgrow="ALWAYS"
