@@ -7,8 +7,10 @@
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
 <!-- Glavni prozor (INV-10). Sekcije i permisije menija prema RBAC matrici iz INV-9. -->
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
@@ -89,8 +91,33 @@
         <VBox>
             <HBox styleClass="zaglavlje">
                 <Label fx:id="naslovEkrana" styleClass="naslov-ekrana"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <!-- INV-22: zvono sa brojem aktivnih upozorenja -->
+                <StackPane alignment="TOP_RIGHT">
+                    <Button fx:id="btnZvono" onAction="#onZvono" styleClass="zvono" accessibleText="Obavijesti">
+                        <graphic>
+                            <SVGPath styleClass="zvono-ikona"
+                                     content="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                        </graphic>
+                    </Button>
+                    <Label fx:id="brojObavijesti" styleClass="zvono-broj" visible="false" mouseTransparent="true"/>
+                </StackPane>
             </HBox>
-            <StackPane fx:id="sadrzaj" styleClass="sadrzaj" VBox.vgrow="ALWAYS"/>
+            <StackPane alignment="TOP_RIGHT" VBox.vgrow="ALWAYS">
+                <StackPane fx:id="sadrzaj" styleClass="sadrzaj"/>
+                <VBox fx:id="panelObavijesti" styleClass="obavijesti-panel" visible="false" managed="false"
+                      prefWidth="380.0" maxWidth="380.0" maxHeight="-Infinity">
+                    <HBox styleClass="obavijesti-zaglavlje">
+                        <Label text="Aktivna upozorenja" styleClass="crud-forma-naslov"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="✕" onAction="#onZatvoriObavijesti" styleClass="obavijesti-zatvori"
+                                accessibleText="Zatvori obavijesti"/>
+                    </HBox>
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="420.0" styleClass="obavijesti-scroll">
+                        <VBox fx:id="listaObavijesti" spacing="6.0"/>
+                    </ScrollPane>
+                </VBox>
+            </StackPane>
         </VBox>
     </center>
 </BorderPane>

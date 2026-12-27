@@ -303,6 +303,15 @@ public class SveSmjeneController {
         }
     }
 
+    /** Otvara smjenu iz upozorenja (INV-22): sve smjene bez odjave, bez obzira na datum, i odabrana trazena. */
+    void odaberiBezOdjave(long smjenaId) {
+        samoNaPoslu.setSelected(true);
+        tabela.getItems().stream().filter(s -> s.getSmjenaId() == smjenaId).findFirst().ifPresent(s -> {
+            tabela.getSelectionModel().select(s);
+            tabela.scrollTo(s);
+        });
+    }
+
     private LocalDateTime novoVrijeme() {
         if (datumKorekcije.getValue() == null) throw new IllegalArgumentException("Odaberi datum.");
         String tekst = vrijemeKorekcije.getText() == null ? "" : vrijemeKorekcije.getText().trim().replace('.', ':');

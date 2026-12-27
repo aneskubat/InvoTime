@@ -84,9 +84,9 @@ class ZaposleniciControllerFxTest {
         return z;
     }
 
-    private interface FxAkcija<T> { T izvrsi() throws Exception; }
+    interface FxAkcija<T> { T izvrsi() throws Exception; }
 
-    private static <T> T naFxNiti(FxAkcija<T> akcija) throws Exception {
+    static <T> T naFxNiti(FxAkcija<T> akcija) throws Exception {
         CompletableFuture<T> rezultat = new CompletableFuture<>();
         Platform.runLater(() -> {
             try {

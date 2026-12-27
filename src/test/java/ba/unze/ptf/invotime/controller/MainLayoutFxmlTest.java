@@ -68,6 +68,15 @@ class MainLayoutFxmlTest {
         assertTrue(fxIds.contains("btnOdjava"), "Nedostaje fx:id=btnOdjava");
     }
 
+    /** INV-22 */
+    @Test
+    void zaglavljeImaZvonoIListuObavijesti() {
+        Set<String> fxIds = fxIdovi();
+        for (String id : new String[] {"btnZvono", "brojObavijesti", "panelObavijesti", "listaObavijesti"}) {
+            assertTrue(fxIds.contains(id), "Nedostaje fx:id=" + id);
+        }
+    }
+
     @Test
     void meniImaSekcijeKaoAnesovRbacMeni() {
         Set<String> fxIds = fxIdovi();
