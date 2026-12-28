@@ -1,37 +1,144 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ScrollPane?>
 
-<!-- Pocetni ekran. Brojke se pune kad DAO slojevi budu gotovi, a grafikone dodaje INV-21. -->
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-      styleClass="dashboard" spacing="20.0">
+<ScrollPane xmlns="http://javafx.com/javafx"
+             xmlns:fx="http://javafx.com/fxml"
+             fx:controller="ba.unze.ptf.invotime.controller.DashboardController"
+             fitToWidth="true"
+             fitToHeight="true"
+             pannable="true"
+             styleClass="dashboard-scroll">
 
-    <Label text="Dobrodošli u InvoTime" styleClass="dashboard-naslov"/>
-    <Label text="Fakturisanje i evidencija radnog vremena na jednom mjestu." styleClass="dashboard-podnaslov"/>
+<content>
+    <VBox styleClass="dashboard"
+          spacing="18.0"
+          fillWidth="true">
+
+    <Label text="Dobrodošli u InvoTime"
+           styleClass="dashboard-naslov"/>
+
+    <Label text="Pregled poslovanja i radnog vremena"
+           styleClass="dashboard-podnaslov"/>
 
     <HBox spacing="16.0">
+
         <VBox styleClass="kartica" HBox.hgrow="ALWAYS">
-            <Label text="Fakture ovaj mjesec" styleClass="kartica-naslov"/>
-            <Label fx:id="brojFaktura" text="—" styleClass="kartica-vrijednost"/>
+            <Label text="Fakture ovaj mjesec"
+                   styleClass="kartica-naslov"/>
+            <Label fx:id="brojFaktura"
+                   text="—"
+                   styleClass="kartica-vrijednost"/>
         </VBox>
+
         <VBox styleClass="kartica" HBox.hgrow="ALWAYS">
-            <Label text="Neplaćene fakture" styleClass="kartica-naslov"/>
-            <Label fx:id="brojNeplacenih" text="—" styleClass="kartica-vrijednost"/>
+            <Label text="Neplaćene fakture"
+                   styleClass="kartica-naslov"/>
+            <Label fx:id="brojNeplacenih"
+                   text="—"
+                   styleClass="kartica-vrijednost"/>
         </VBox>
+
         <VBox styleClass="kartica" HBox.hgrow="ALWAYS">
-            <Label text="Radnici trenutno prisutni" styleClass="kartica-naslov"/>
-            <Label fx:id="brojPrisutnih" text="—" styleClass="kartica-vrijednost"/>
+            <Label text="Radnici trenutno prisutni"
+                   styleClass="kartica-naslov"/>
+            <Label fx:id="brojPrisutnih"
+                   text="—"
+                   styleClass="kartica-vrijednost"/>
         </VBox>
+
         <VBox styleClass="kartica" HBox.hgrow="ALWAYS">
-            <Label text="Radni sati ovaj mjesec" styleClass="kartica-naslov"/>
-            <Label fx:id="radniSati" text="—" styleClass="kartica-vrijednost"/>
+            <Label text="Radni sati ovaj mjesec"
+                   styleClass="kartica-naslov"/>
+            <Label fx:id="radniSati"
+                   text="—"
+                   styleClass="kartica-vrijednost"/>
         </VBox>
+
     </HBox>
 
-    <StackPane fx:id="grafikoni" styleClass="kartica, grafikoni" VBox.vgrow="ALWAYS">
-        <Label text="Grafikoni prihoda i radnih sati (INV-21)" styleClass="poruka-u-izradi"/>
-    </StackPane>
-</VBox>
+    <VBox styleClass="kartica" spacing="8.0">
+        <Label text="Mjesečni prihod"
+               styleClass="kartica-naslov"/>
+        <Label fx:id="mjesecniPrihod"
+               text="—"
+               styleClass="kartica-vrijednost"/>
+    </VBox>
+
+    <VBox styleClass="kartica" spacing="10.0">
+        <Label text="Izdato i naplaćeno po mjesecima"
+               styleClass="kartica-naslov"/>
+
+        <BarChart fx:id="grafikonPrihoda"
+                  title="Prihod u KM"
+                  animated="false"
+                  legendVisible="true"
+                  prefHeight="300.0"
+                  categoryGap="20.0">
+            <xAxis>
+                <CategoryAxis label="Mjesec"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="Iznos (KM)"
+                            forceZeroInRange="true"/>
+            </yAxis>
+        </BarChart>
+    </VBox>
+
+    <HBox spacing="16.0">
+
+        <VBox styleClass="kartica"
+              spacing="10.0"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="Radni sati po odjelima"
+                   styleClass="kartica-naslov"/>
+
+            <BarChart fx:id="grafikonOdjela"
+                      title="Radni sati"
+                      animated="false"
+                      legendVisible="false"
+                      prefHeight="280.0">
+                <xAxis>
+                    <CategoryAxis label="Odjel"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Sati"
+                                forceZeroInRange="true"/>
+                </yAxis>
+            </BarChart>
+        </VBox>
+
+        <VBox styleClass="kartica"
+              spacing="10.0"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="Radni sati po zaposlenicima"
+                   styleClass="kartica-naslov"/>
+
+            <BarChart fx:id="grafikonZaposlenika"
+                      title="Top 10 zaposlenika"
+                      animated="false"
+                      legendVisible="false"
+                      prefHeight="280.0">
+                <xAxis>
+                    <CategoryAxis label="Zaposlenik"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Sati"
+                                forceZeroInRange="true"/>
+                </yAxis>
+            </BarChart>
+        </VBox>
+
+    </HBox>
+
+    </VBox>
+</content>
+</ScrollPane>
