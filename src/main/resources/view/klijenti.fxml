@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="ba.unze.ptf.invotime.controller.KlijentiController">
     <top>
-        <VBox spacing="8" style="-fx-background-color: #f5f7fa;">
+        <VBox spacing="8" styleClass="crud-zaglavlje">
             <padding><Insets top="16" right="16" bottom="10" left="16"/></padding>
             <Label text="Klijenti" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
             <HBox spacing="8"><Label text="Pretraga:"/><TextField fx:id="pretraga" promptText="Naziv, grad ili JIB" HBox.hgrow="ALWAYS"/><Button text="Osvježi" onAction="#osvjezi"/></HBox>
@@ -48,7 +48,7 @@
                 <TextField fx:id="telefon" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
             </GridPane>
             <HBox spacing="10"><Button text="Sačuvaj (dodaj/izmijeni)" onAction="#sacuvaj"/><Button text="Novi klijent / Očisti" onAction="#ocisti"/><Button fx:id="btnAktivnost" text="Deaktiviraj" onAction="#promijeniAktivnost"/></HBox>
-            <Label fx:id="poruka" wrapText="true" style="-fx-text-fill: #325a85;"/>
+            <Label fx:id="poruka" wrapText="true" styleClass="crud-poruka"/>
         </VBox>
     </bottom>
 </BorderPane>

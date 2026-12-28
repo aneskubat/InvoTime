@@ -356,12 +356,16 @@ public class ArtikliController {
     }
 
     private void prikaziPoruku(String poruka) {
-        lblPoruka.setStyle("-fx-text-fill: #15803d;");
-        lblPoruka.setText(poruka);
+        prikazi(poruka, "poruka-uspjeh");
     }
 
     private void prikaziGresku(String poruka) {
-        lblPoruka.setStyle("-fx-text-fill: #b91c1c;");
-        lblPoruka.setText("Greška: " + poruka);
+        prikazi("Greška: " + poruka, "poruka-greska");
+    }
+
+    private void prikazi(String tekst, String stil) {
+        lblPoruka.getStyleClass().removeAll("poruka-uspjeh", "poruka-greska");
+        lblPoruka.getStyleClass().add(stil);
+        lblPoruka.setText(tekst);
     }
 }

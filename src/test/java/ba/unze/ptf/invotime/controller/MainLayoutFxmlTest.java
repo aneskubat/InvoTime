@@ -89,10 +89,11 @@ class MainLayoutFxmlTest {
     }
 
     @Test
-    void layoutUcitavaLightTemuKojaPostoji() {
-        String stylesheets = fxml.getDocumentElement().getAttribute("stylesheets");
-        assertTrue(stylesheets.contains("light-theme.css"), "Layout ne ucitava light-theme.css");
+    void temuPostavljaTemaManagerANeLayout() {
+        assertEquals("", fxml.getDocumentElement().getAttribute("stylesheets"),
+                "Stil vezan za layout bi imao prednost nad tamnom temom (INV-24)");
         assertNotNull(MainLayoutController.class.getResource("/css/light-theme.css"));
+        assertNotNull(MainLayoutController.class.getResource("/css/dark-theme.css"));
     }
 
     private Set<String> fxIdovi() {

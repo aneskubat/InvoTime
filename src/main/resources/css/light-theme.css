@@ -1,4 +1,4 @@
-/* InvoTime - svijetla tema (INV-10). Tamnu temu i prekidac dodaje INV-24. */
+/* InvoTime - svijetla tema (INV-10). Uvijek se ucitava; dark-theme.css (INV-24) preko nje mijenja boje. */
 
 .glavni-layout {
     -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -134,6 +134,30 @@
 
 .grafikoni {
     -fx-min-height: 220;
+}
+
+/* INV-24: boje grafikona i poruka; tamne verzije su u dark-theme.css */
+.chart {
+    CHART_COLOR_1: #2563eb;
+    CHART_COLOR_2: #15803d;
+    CHART_COLOR_3: #d97706;
+    CHART_COLOR_4: #dc2626;
+    CHART_COLOR_5: #7c3aed;
+    CHART_COLOR_6: #0f766e;
+}
+
+.crud-zaglavlje {
+    -fx-background-color: #f5f7fa;
+}
+
+.poruka-uspjeh,
+.iznos-ukupno {
+    -fx-text-fill: #15803d;
+}
+
+.poruka-greska,
+.tekst-opasno {
+    -fx-text-fill: #b91c1c;
 }
 
 .meni-scroll .scroll-bar:vertical {
