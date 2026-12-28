@@ -1,15 +1,18 @@
 package ba.unze.ptf.invotime.controller;
 
+import ba.unze.ptf.invotime.dao.OdjelDAO;
 import ba.unze.ptf.invotime.model.Faktura;
+import ba.unze.ptf.invotime.model.Odjel;
 import ba.unze.ptf.invotime.service.FakturaService;
 import ba.unze.ptf.invotime.service.FakturaPdfService;
 import ba.unze.ptf.invotime.security.AuthorizationService;
 import ba.unze.ptf.invotime.security.Permisija;
+import ba.unze.ptf.invotime.util.DatumConverter;
+import ba.unze.ptf.invotime.util.TabelaFilter;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
-import javafx.collections.transformation.SortedList;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -75,6 +78,15 @@ public class FaktureController {
     private ComboBox<String> cmbStatus;
 
     @FXML
+    private ComboBox<Odjel> cmbFilterOdjel;
+
+    @FXML
+    private DatePicker dpDatumOd;
+
+    @FXML
+    private DatePicker dpDatumDo;
+
+    @FXML
     private Button btnPregled;
 
     @FXML
@@ -128,24 +140,19 @@ public class FaktureController {
                 new PropertyValueFactory<>("status"));
 
         cmbStatus.getItems().addAll(
-                "SVI",
+                TabelaFilter.SVI_STATUSI,
                 "NACRT",
                 "IZDATA",
                 "PLACENA",
                 "STORNIRANA");
 
-        cmbStatus.setValue("SVI");
+        cmbStatus.setValue(TabelaFilter.SVI_STATUSI);
+
+        dpDatumOd.setConverter(new DatumConverter());
+        dpDatumDo.setConverter(new DatumConverter());
 
         filtriraneFakture =
-                new FilteredList<>(fakture, f -> true);
-
-        SortedList<Faktura> sortirane =
-                new SortedList<>(filtriraneFakture);
-
-        sortirane.comparatorProperty().bind(
-                tabelaFaktura.comparatorProperty());
-
-        tabelaFaktura.setItems(sortirane);
+                TabelaFilter.povezi(tabelaFaktura, fakture);
 
         txtPretraga.textProperty().addListener(
                 (obs, stara, nova) -> filtriraj());
@@ -153,14 +160,42 @@ public class FaktureController {
         cmbStatus.valueProperty().addListener(
                 (obs, stara, nova) -> filtriraj());
 
-        tabelaFaktura.getSelectionModel()
-                .selectedItemProperty()
-                .addListener((obs, stara, nova) ->
-                        azurirajDugmad(nova));
+        cmbFilterOdjel.valueProperty().addListener(
+                (obs, stara, nova) -> filtriraj());
+
+        dpDatumOd.valueProperty().addListener(
+                (obs, stara, nova) -> filtriraj());
+
+        dpDatumDo.valueProperty().addListener(
+                (obs, stara, nova) -> filtriraj());
+
+        TabelaFilter.naOdabir(
+                tabelaFaktura, this::azurirajDugmad);
 
         azurirajDugmad(null);
 
+        ucitajOdjele();
+
         osvjezi();
+    }
+
+
+    private void ucitajOdjele() {
+
+        try {
+
+            cmbFilterOdjel.getItems().setAll(
+                    TabelaFilter.saSvimOdjelima(
+                            new OdjelDAO().dohvatiZaFakturisanje()));
+
+            cmbFilterOdjel.getSelectionModel().selectFirst();
+
+        } catch (Exception e) {
+
+            lblPoruka.setText(
+                    "Greška pri učitavanju odjela: "
+                            + e.getMessage());
+        }
     }
 
 
@@ -177,9 +212,6 @@ public class FaktureController {
 
             filtriraj();
 
-            lblPoruka.setText(
-                    "Broj faktura: " + fakture.size());
-
         } catch (Exception e) {
 
             lblPoruka.setText(
@@ -191,41 +223,57 @@ public class FaktureController {
 
     private void filtriraj() {
 
-        String tekst = txtPretraga.getText()
-                .trim()
-                .toLowerCase(Locale.ROOT);
-
+        String upit = txtPretraga.getText();
         String status = cmbStatus.getValue();
+        Odjel odjel = cmbFilterOdjel.getValue();
+        LocalDate od = dpDatumOd.getValue();
+        LocalDate doDatuma = dpDatumDo.getValue();
 
-        filtriraneFakture.setPredicate(faktura -> {
+        TabelaFilter.primijeni(
+                tabelaFaktura,
+                filtriraneFakture,
+                f -> odgovara(f, upit, status, odjel, od, doDatuma));
 
-            boolean odgovaraTekstu =
-                    sadrzi(faktura.getBrojFakture(), tekst)
-                            || sadrzi(
-                            faktura.getPrikazniBrojFakture(),
-                            tekst)
-                            || sadrzi(
-                            faktura.getKlijentNaziv(),
-                            tekst);
-
-            boolean odgovaraStatusu =
-                    status == null
-                            || "SVI".equals(status)
-                            || status.equals(
-                            faktura.getStatus());
-
-            return odgovaraTekstu && odgovaraStatusu;
-        });
+        lblPoruka.setText(
+                TabelaFilter.neispravanRaspon(od, doDatuma)
+                        ? "Datum \"od\" ne može biti poslije datuma \"do\"."
+                        : "Prikazano faktura: "
+                                + filtriraneFakture.size()
+                                + " od " + fakture.size());
     }
 
 
-    private boolean sadrzi(
-            String vrijednost,
-            String tekst) {
+    /** Raspon datuma se odnosi na datum izdavanja. */
+    static boolean odgovara(
+            Faktura f,
+            String upit,
+            String status,
+            Odjel odjel,
+            LocalDate od,
+            LocalDate doDatuma) {
 
-        return vrijednost != null
-                && vrijednost.toLowerCase(Locale.ROOT)
-                .contains(tekst);
+        return TabelaFilter.izbor(status, f.getStatus())
+                && TabelaFilter.odjel(odjel, f.getOdjelId())
+                && TabelaFilter.uRasponu(
+                        f.getDatumIzdavanja(), od, doDatuma)
+                && TabelaFilter.tekst(
+                        upit,
+                        f.getBrojFakture(),
+                        f.getPrikazniBrojFakture(),
+                        f.getKlijentNaziv(),
+                        f.getKlijentJib(),
+                        f.getStatus());
+    }
+
+
+    @FXML
+    private void ponistiFiltere() {
+
+        txtPretraga.clear();
+        cmbStatus.setValue(TabelaFilter.SVI_STATUSI);
+        cmbFilterOdjel.getSelectionModel().selectFirst();
+        dpDatumOd.setValue(null);
+        dpDatumDo.setValue(null);
     }
 
 

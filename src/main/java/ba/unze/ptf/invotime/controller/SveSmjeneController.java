@@ -10,13 +10,15 @@ import ba.unze.ptf.invotime.model.RadnaSmjena;
 import ba.unze.ptf.invotime.model.Zaposlenik;
 import ba.unze.ptf.invotime.security.AuthorizationService;
 import ba.unze.ptf.invotime.security.Permisija;
+import ba.unze.ptf.invotime.util.DatumConverter;
+import ba.unze.ptf.invotime.util.TabelaFilter;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
-import javafx.util.StringConverter;
 
 import java.sql.SQLException;
 import java.time.Duration;
@@ -25,11 +27,12 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.Comparator;
 import java.util.List;
 
 /**
  * Ekran "Sve smjene i korekcije" (INV-18): pregled svih prijava i odjava, indikator ko je trenutno na poslu,
- * filteri (datum, raspon, radnik, odjel) i administratorska korekcija vremena uz obavezan razlog.
+ * filteri (datum, raspon, radnik, odjel, status, pretraga) i administratorska korekcija vremena uz obavezan razlog.
  */
 public class SveSmjeneController {
     private static final DateTimeFormatter DATUM_VRIJEME = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
@@ -37,7 +40,6 @@ public class SveSmjeneController {
     private static final DateTimeFormatter VRIJEME_UNOS = DateTimeFormatter.ofPattern("H:mm");
     /** Podrazumijevani raspon pri otvaranju ekrana: zadnjih 7 dana. */
     private static final int DANA_UNAZAD = 6;
-    private static final DateTimeFormatter DATUM = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     /** Indikator u koloni "Stanje": ko je na poslu, ko se zaboravio odjaviti i ko je odjavljen. */
     enum Stanje {
@@ -67,9 +69,13 @@ public class SveSmjeneController {
     @FXML private ComboBox<Zaposlenik> zaposlenik;
     @FXML private ComboBox<Odjel> odjel;
     @FXML private CheckBox samoNaPoslu;
+    @FXML private TextField pretraga;
+    @FXML private ComboBox<String> filterStatus;
     @FXML private TableView<RadnaSmjena> tabela;
-    @FXML private TableColumn<RadnaSmjena, String> colStanje, colZaposlenik, colOdjel, colDolazak, colOdlazak,
-            colTrajanje, colNacin, colStatus, colKorekcije;
+    @FXML private TableColumn<RadnaSmjena, String> colStanje, colZaposlenik, colOdjel, colNacin, colStatus;
+    @FXML private TableColumn<RadnaSmjena, LocalDateTime> colDolazak, colOdlazak;
+    @FXML private TableColumn<RadnaSmjena, RadnaSmjena> colTrajanje;
+    @FXML private TableColumn<RadnaSmjena, Integer> colKorekcije;
     @FXML private GridPane formaKorekcije;
     @FXML private ComboBox<KorekcijaSmjene.Tip> tipKorekcije;
     @FXML private TextField vrijemeKorekcije;
@@ -79,6 +85,7 @@ public class SveSmjeneController {
 
     private final RadnaSmjenaDAO dao = new RadnaSmjenaDAO();
     private final ObservableList<RadnaSmjena> stavke = FXCollections.observableArrayList();
+    private FilteredList<RadnaSmjena> filtrirane;
     private boolean mozeKorigovati;
     /** Dok se filteri postavljaju programski, ne ucitava se tabela za svaku promjenu posebno. */
     private boolean postavljanjeFiltera;
@@ -91,8 +98,8 @@ public class SveSmjeneController {
         mozeKorigovati = auth.imaPermisiju(Permisija.KOREKCIJA_SMJENA);
 
         postaviKolone();
-        tabela.setItems(stavke);
-        tabela.getSelectionModel().selectedItemProperty().addListener((o, stara, s) -> popuni(s));
+        filtrirane = TabelaFilter.povezi(tabela, stavke);
+        TabelaFilter.naOdabir(tabela, this::popuni);
 
         for (DatePicker dp : new DatePicker[] {datumOd, datumDo, datumKorekcije}) dp.setConverter(new DatumConverter());
         historija.setCellFactory(lv -> new ListCell<>() {
@@ -110,19 +117,26 @@ public class SveSmjeneController {
         tipKorekcije.setItems(FXCollections.observableArrayList(KorekcijaSmjene.Tip.values()));
         tipKorekcije.valueProperty().addListener((o, stari, tip) -> prikaziPostojeceVrijeme());
 
+        filterStatus.getItems().setAll(TabelaFilter.SVI_STATUSI, status(RadnaSmjena.STATUS_OTVORENA),
+                status(RadnaSmjena.STATUS_ZATVORENA), status(RadnaSmjena.STATUS_KORIGOVANA));
+        filterStatus.setValue(TabelaFilter.SVI_STATUSI);
+
         ucitajListeZaFiltere();
         postavljanjeFiltera = true;
         datumOd.setValue(LocalDate.now().minusDays(DANA_UNAZAD));
         datumDo.setValue(LocalDate.now());
         postavljanjeFiltera = false;
-        datumOd.valueProperty().addListener((o, s, n) -> filtriraj());
-        datumDo.valueProperty().addListener((o, s, n) -> filtriraj());
+        // Raspon datuma bira sta se ucitava iz baze; ostali filteri rade odmah nad ucitanim smjenama.
+        datumOd.valueProperty().addListener((o, s, n) -> ucitajPeriod());
+        datumDo.valueProperty().addListener((o, s, n) -> ucitajPeriod());
         zaposlenik.valueProperty().addListener((o, s, n) -> filtriraj());
         odjel.valueProperty().addListener((o, s, n) -> filtriraj());
+        filterStatus.valueProperty().addListener((o, s, n) -> filtriraj());
+        pretraga.textProperty().addListener((o, s, n) -> filtriraj());
         samoNaPoslu.selectedProperty().addListener((o, s, samo) -> {
             datumOd.setDisable(samo);
             datumDo.setDisable(samo);
-            filtriraj();
+            ucitajPeriod();
         });
 
         popuni(null);
@@ -135,7 +149,7 @@ public class SveSmjeneController {
         try {
             stavke.setAll(dao.pretrazi(filter()));
             naPosluBrojac.setText("Trenutno na poslu: " + dao.brojNaPoslu());
-            prikaziUkupno();
+            filtriraj();
             odaberi(odabranaId);
             poruka.setText("");
         } catch (SQLException | RuntimeException e) {
@@ -150,19 +164,21 @@ public class SveSmjeneController {
         datumOd.setValue(LocalDate.now());
         datumDo.setValue(LocalDate.now());
         postavljanjeFiltera = false;
-        filtriraj();
+        ucitajPeriod();
     }
 
     @FXML
     private void ponistiFiltere() {
         postavljanjeFiltera = true;
+        pretraga.clear();
+        filterStatus.setValue(TabelaFilter.SVI_STATUSI);
         samoNaPoslu.setSelected(false);
         zaposlenik.setValue(null);
         odjel.setValue(null);
         datumOd.setValue(LocalDate.now().minusDays(DANA_UNAZAD));
         datumDo.setValue(LocalDate.now());
         postavljanjeFiltera = false;
-        filtriraj();
+        ucitajPeriod();
     }
 
     @FXML
@@ -195,9 +211,29 @@ public class SveSmjeneController {
         popuni(null);
     }
 
+    /** Trenutni filteri nad vec ucitanim smjenama, bez novog upita u bazu. */
     private void filtriraj() {
         if (postavljanjeFiltera) return;
-        if (datumOd.getValue() != null && datumDo.getValue() != null && datumOd.getValue().isAfter(datumDo.getValue())) {
+        String upit = pretraga.getText();
+        Zaposlenik z = zaposlenik.getValue();
+        Odjel o = odjel.getValue();
+        String status = filterStatus.getValue();
+        TabelaFilter.primijeni(tabela, filtrirane, s -> odgovara(s, upit, z, o, status));
+        prikaziUkupno();
+    }
+
+    static boolean odgovara(RadnaSmjena s, String upit, Zaposlenik zaposlenik, Odjel odjel, String status) {
+        return (zaposlenik == null || zaposlenik.getZaposlenikId() == s.getZaposlenikId())
+                && TabelaFilter.odjel(odjel, s.getOdjelId())
+                && TabelaFilter.izbor(status, status(s.getStatus()))
+                && TabelaFilter.tekst(upit, s.getIme(), s.getPrezime(), s.getOdjelNaziv(), status(s.getStatus()),
+                        Stanje.od(s).tekst, formatiraj(s.getVrijemeDolaska()), formatiraj(s.getVrijemeOdlaska()));
+    }
+
+    /** Promjena perioda: smjene se ponovo ucitavaju iz baze. */
+    private void ucitajPeriod() {
+        if (postavljanjeFiltera) return;
+        if (TabelaFilter.neispravanRaspon(datumOd.getValue(), datumDo.getValue())) {
             poruka.setText("Datum \"od\" ne može biti poslije datuma \"do\".");
             return;
         }
@@ -208,8 +244,6 @@ public class SveSmjeneController {
         FilterSmjena f = new FilterSmjena();
         f.setDatumOd(datumOd.getValue());
         f.setDatumDo(datumDo.getValue());
-        f.setZaposlenikId(zaposlenik.getValue() == null ? null : zaposlenik.getValue().getZaposlenikId());
-        f.setOdjelId(odjel.getValue() == null ? null : odjel.getValue().getOdjelId());
         f.setSamoNaPoslu(samoNaPoslu.isSelected());
         return f;
     }
@@ -236,14 +270,15 @@ public class SveSmjeneController {
         });
         colZaposlenik.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getImePrezime()));
         colOdjel.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getOdjelNaziv()));
-        colDolazak.setCellValueFactory(c -> new SimpleStringProperty(formatiraj(c.getValue().getVrijemeDolaska())));
-        colOdlazak.setCellValueFactory(c -> new SimpleStringProperty(formatiraj(c.getValue().getVrijemeOdlaska())));
-        colTrajanje.setCellValueFactory(c -> new SimpleStringProperty(trajanje(c.getValue())));
+        TabelaFilter.kolona(colDolazak, RadnaSmjena::getVrijemeDolaska, SveSmjeneController::formatiraj);
+        TabelaFilter.kolona(colOdlazak, RadnaSmjena::getVrijemeOdlaska, SveSmjeneController::formatiraj);
+        TabelaFilter.kolona(colTrajanje, s -> s, s -> s == null ? "" : trajanje(s));
+        colTrajanje.setComparator(Comparator.comparing(s -> s.getTrajanje(LocalDateTime.now())));
         colNacin.setCellValueFactory(c -> new SimpleStringProperty(
                 nacin(c.getValue().getNacinDolaska()) + " / " + nacin(c.getValue().getNacinOdlaska())));
         colStatus.setCellValueFactory(c -> new SimpleStringProperty(status(c.getValue().getStatus())));
-        colKorekcije.setCellValueFactory(c -> new SimpleStringProperty(
-                c.getValue().getBrojKorekcija() == 0 ? "" : String.valueOf(c.getValue().getBrojKorekcija())));
+        TabelaFilter.kolona(colKorekcije, RadnaSmjena::getBrojKorekcija,
+                broj -> broj == null || broj == 0 ? "" : String.valueOf(broj));
     }
 
     private void ucitajListeZaFiltere() {
@@ -316,15 +351,15 @@ public class SveSmjeneController {
 
     private void odaberi(Long smjenaId) {
         if (smjenaId == null) return;
-        stavke.stream().filter(s -> s.getSmjenaId() == smjenaId).findFirst()
+        tabela.getItems().stream().filter(s -> s.getSmjenaId() == smjenaId).findFirst()
                 .ifPresentOrElse(s -> tabela.getSelectionModel().select(s), () -> popuni(null));
     }
 
     private void prikaziUkupno() {
         LocalDateTime sada = LocalDateTime.now();
-        Duration ukupnoTrajanje = stavke.stream().map(s -> s.getTrajanje(sada)).reduce(Duration.ZERO, Duration::plus);
-        long bezOdjave = stavke.stream().filter(s -> s.isZaboravljenaOdjava(sada)).count();
-        ukupno.setText("Prikazano smjena: " + stavke.size() + " · ukupno radnih sati: "
+        Duration ukupnoTrajanje = filtrirane.stream().map(s -> s.getTrajanje(sada)).reduce(Duration.ZERO, Duration::plus);
+        long bezOdjave = filtrirane.stream().filter(s -> s.isZaboravljenaOdjava(sada)).count();
+        ukupno.setText("Prikazano smjena: " + filtrirane.size() + " · ukupno radnih sati: "
                 + RadnaSmjena.formatirajTrajanje(ukupnoTrajanje)
                 + (bezOdjave == 0 ? "" : " · nedostaje odjava: " + bezOdjave + " (odaberi smjenu i upiši odlazak)"));
     }
@@ -362,23 +397,5 @@ public class SveSmjeneController {
 
     private void greska(Exception e) {
         poruka.setText(e instanceof IllegalArgumentException ? e.getMessage() : "Greška: " + e.getMessage());
-    }
-
-    /** Datum u DatePicker-u kao u tabeli (dd.MM.yyyy), neovisno o jeziku racunara. */
-    private static final class DatumConverter extends StringConverter<LocalDate> {
-        @Override
-        public String toString(LocalDate datum) {
-            return datum == null ? "" : DATUM.format(datum);
-        }
-
-        @Override
-        public LocalDate fromString(String tekst) {
-            if (tekst == null || tekst.isBlank()) return null;
-            try {
-                return LocalDate.parse(tekst.trim(), DATUM);
-            } catch (DateTimeParseException e) {
-                return null;
-            }
-        }
     }
 }

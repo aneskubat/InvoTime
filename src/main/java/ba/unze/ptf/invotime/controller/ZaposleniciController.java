@@ -6,10 +6,12 @@ import ba.unze.ptf.invotime.model.Odjel;
 import ba.unze.ptf.invotime.model.Zaposlenik;
 import ba.unze.ptf.invotime.security.AuthorizationService;
 import ba.unze.ptf.invotime.security.Permisija;
+import ba.unze.ptf.invotime.util.TabelaFilter;
 import ba.unze.ptf.invotime.util.ValidationUtil;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -18,6 +20,7 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 /** Ekran "Zaposlenici i odjeli" (INV-11): tabela radnika i forma za unos/izmjenu/deaktivaciju. */
 public class ZaposleniciController {
@@ -25,8 +28,12 @@ public class ZaposleniciController {
     private static final int MYSQL_DUPLI_KLJUC = 1062;
 
     @FXML private TableView<Zaposlenik> tabela;
-    @FXML private TableColumn<Zaposlenik, String> colIme, colPrezime, colPozicija, colSatnica, colOdjel,
-            colDatumZaposlenja, colNfcUid, colStatus;
+    @FXML private TableColumn<Zaposlenik, String> colIme, colPrezime, colPozicija, colOdjel, colNfcUid, colStatus;
+    @FXML private TableColumn<Zaposlenik, BigDecimal> colSatnica;
+    @FXML private TableColumn<Zaposlenik, LocalDate> colDatumZaposlenja;
+    @FXML private TextField pretraga;
+    @FXML private ComboBox<Odjel> filterOdjel;
+    @FXML private ComboBox<String> filterStatus;
     @FXML private TextField ime, prezime, pozicija, satnica, email, telefon;
     @FXML private ComboBox<Odjel> odjel;
     @FXML private DatePicker datumZaposlenja;
@@ -36,6 +43,7 @@ public class ZaposleniciController {
     private final ZaposlenikDAO dao = new ZaposlenikDAO();
     private final OdjelDAO odjelDao = new OdjelDAO();
     private final ObservableList<Zaposlenik> stavke = FXCollections.observableArrayList();
+    private FilteredList<Zaposlenik> filtrirane;
     private Zaposlenik odabrani;
 
     @FXML
@@ -47,27 +55,55 @@ public class ZaposleniciController {
         colPozicija.setCellValueFactory(new PropertyValueFactory<>("pozicija"));
         colOdjel.setCellValueFactory(new PropertyValueFactory<>("odjelNaziv"));
         colNfcUid.setCellValueFactory(new PropertyValueFactory<>("nfcUid"));
-        colSatnica.setCellValueFactory(c -> new SimpleStringProperty(
-                c.getValue().getSatnica() == null ? "" : c.getValue().getSatnica().toPlainString() + " KM"));
-        colDatumZaposlenja.setCellValueFactory(c -> new SimpleStringProperty(
-                c.getValue().getDatumZaposlenja() == null ? "" : DATUM.format(c.getValue().getDatumZaposlenja())));
+        TabelaFilter.kolona(colSatnica, Zaposlenik::getSatnica, s -> s == null ? "" : s.toPlainString() + " KM");
+        TabelaFilter.kolona(colDatumZaposlenja, Zaposlenik::getDatumZaposlenja, d -> d == null ? "" : DATUM.format(d));
         colStatus.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().isAktivan() ? "Aktivan" : "Neaktivan"));
-        tabela.setItems(stavke);
+
+        filterStatus.getItems().setAll(TabelaFilter.SVI_STATUSI, TabelaFilter.AKTIVAN, TabelaFilter.NEAKTIVAN);
+        filterStatus.setValue(TabelaFilter.SVI_STATUSI);
+        filtrirane = TabelaFilter.povezi(tabela, stavke);
+        pretraga.textProperty().addListener((o, s, n) -> filtriraj());
+        filterOdjel.valueProperty().addListener((o, s, n) -> filtriraj());
+        filterStatus.valueProperty().addListener((o, s, n) -> filtriraj());
 
         btnAktivnost.setDisable(true);
-        tabela.getSelectionModel().selectedItemProperty().addListener((o, stari, z) -> {
+        TabelaFilter.naOdabir(tabela, z -> {
             popuni(z);
             btnAktivnost.setDisable(z == null);
             btnAktivnost.setText(z == null || z.isAktivan() ? "Deaktiviraj" : "Aktiviraj");
         });
 
         try {
-            odjel.setItems(FXCollections.observableArrayList(odjelDao.dohvatiAktivne()));
+            List<Odjel> odjeli = odjelDao.dohvatiAktivne();
+            odjel.setItems(FXCollections.observableArrayList(odjeli));
+            filterOdjel.getItems().setAll(TabelaFilter.saSvimOdjelima(odjeli));
+            filterOdjel.getSelectionModel().selectFirst();
         } catch (SQLException | RuntimeException e) {
             greska(e);
         }
         ocisti();
         osvjezi();
+    }
+
+    private void filtriraj() {
+        String upit = pretraga.getText();
+        Odjel o = filterOdjel.getValue();
+        String status = filterStatus.getValue();
+        TabelaFilter.primijeni(tabela, filtrirane, z -> odgovara(z, upit, o, status));
+    }
+
+    static boolean odgovara(Zaposlenik z, String upit, Odjel odjel, String status) {
+        return TabelaFilter.odjel(odjel, z.getOdjelId())
+                && TabelaFilter.izbor(status, TabelaFilter.aktivnost(z.isAktivan()))
+                && TabelaFilter.tekst(upit, z.getIme(), z.getPrezime(), z.getPozicija(), z.getOdjelNaziv(),
+                        z.getEmail(), z.getNfcUid());
+    }
+
+    @FXML
+    private void ponistiFiltere() {
+        pretraga.clear();
+        filterOdjel.getSelectionModel().selectFirst();
+        filterStatus.setValue(TabelaFilter.SVI_STATUSI);
     }
 
     @FXML

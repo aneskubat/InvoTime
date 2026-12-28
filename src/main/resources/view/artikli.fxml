@@ -19,6 +19,9 @@
         <TextField fx:id="txtPretraga"
                    promptText="Pretraga po šifri, nazivu ili tipu..."
                    HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="cmbFilterTip" prefWidth="125"/>
+        <ComboBox fx:id="cmbFilterStatus" prefWidth="130"/>
+        <Button text="Poništi filtere" onAction="#ponistiFiltere"/>
         <Button text="Osvježi" onAction="#osvjezi"/>
     </HBox>
 
@@ -39,6 +42,9 @@
             <TableColumn fx:id="colStatus"
                          text="Status" prefWidth="90"/>
         </columns>
+        <placeholder>
+            <Label text="Nema artikala za odabrane filtere."/>
+        </placeholder>
     </TableView>
 
     <Separator/>
