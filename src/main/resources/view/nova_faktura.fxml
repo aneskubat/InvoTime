@@ -277,9 +277,9 @@
 
                         <Label fx:id="lblUkupno"
                                text="0.00 KM"
+                               styleClass="iznos-ukupno"
                                style="-fx-font-size: 24px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: #15803d;"/>
+                                      -fx-font-weight: bold;"/>
 
                     </HBox>
 
@@ -295,7 +295,7 @@
 
                 <Label fx:id="lblPoruka"
                        wrapText="true"
-                       style="-fx-text-fill: #325a85;"/>
+                       styleClass="crud-poruka"/>
 
             </VBox>
 
@@ -306,7 +306,7 @@
     <bottom>
 
         <HBox spacing="12" alignment="CENTER_RIGHT"
-              style="-fx-background-color: #f5f7fa;">
+              styleClass="crud-zaglavlje">
 
             <padding>
                 <Insets top="15" right="20"

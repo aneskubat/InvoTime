@@ -154,12 +154,12 @@
                 text="Obriši nacrt"
                 onAction="#obrisiNacrt"
                 disable="true"
-                style="-fx-text-fill: #dc2626;"/>
+                styleClass="tekst-opasno"/>
 
     </FlowPane>
 
     <Label fx:id="lblPoruka"
            wrapText="true"
-           style="-fx-text-fill: #325a85;"/>
+           styleClass="crud-poruka"/>
 
 </VBox>

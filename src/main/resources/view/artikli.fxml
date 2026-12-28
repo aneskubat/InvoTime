@@ -110,6 +110,5 @@
     </HBox>
 
     <Label fx:id="lblPoruka"
-           wrapText="true"
-           style="-fx-text-fill: #555;"/>
+           wrapText="true"/>
 </VBox>

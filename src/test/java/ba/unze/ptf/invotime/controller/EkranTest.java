@@ -43,6 +43,13 @@ class EkranTest {
         assertTrue(Ekran.DASHBOARD.imaFxml());
     }
 
+    /** INV-24 */
+    @Test
+    void postavkeImajuFxmlSaPrekidacemTeme() throws Exception {
+        assertTrue(ZaposleniciNfcFxmlTest.fxIdovi(Ekran.POSTAVKE).contains("prekidacTeme"));
+        assertEquals(PostavkeController.class.getName(), ZaposleniciNfcFxmlTest.kontroler(Ekran.POSTAVKE));
+    }
+
     @Test
     void porukaZaEkranUIzradiNavodiNaslovIZadatak() {
         String poruka = Ekran.KLIJENTI.porukaUIzradi();

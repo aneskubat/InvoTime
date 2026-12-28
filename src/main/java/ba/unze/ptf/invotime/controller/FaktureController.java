@@ -469,11 +469,6 @@ public class FaktureController {
 
             Scene scene = new Scene(root, 1000, 750);
 
-            scene.getStylesheets().add(
-                    getClass().getResource(
-                                    "/css/light-theme.css")
-                            .toExternalForm());
-
             stage.setScene(scene);
 
             stage.setMinWidth(850);
@@ -578,11 +573,6 @@ public class FaktureController {
                     tabelaFaktura.getScene().getWindow());
 
             Scene scene = new Scene(root, 1000, 750);
-
-            scene.getStylesheets().add(
-                    getClass().getResource(
-                                    "/css/light-theme.css")
-                            .toExternalForm());
 
             stage.setScene(scene);
 
