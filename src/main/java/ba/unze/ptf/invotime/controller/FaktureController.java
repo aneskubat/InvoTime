@@ -308,6 +308,19 @@ public class FaktureController {
     }
 
 
+    /** Odabire fakturu iz upozorenja (INV-22). */
+    void odaberiFakturu(long fakturaId) {
+
+        tabelaFaktura.getItems().stream()
+                .filter(f -> f.getFakturaId() == fakturaId)
+                .findFirst()
+                .ifPresent(f -> {
+                    tabelaFaktura.getSelectionModel().select(f);
+                    tabelaFaktura.scrollTo(f);
+                });
+    }
+
+
     @FXML
     private void izdajFakturu() {
 

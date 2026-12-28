@@ -468,3 +468,87 @@
 .table-row-cell:selected .table-cell.backup-celija-neuspjesno {
     -fx-text-fill: white;
 }
+
+/* INV-22: zvono u zaglavlju i lista aktivnih upozorenja */
+.zvono {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 3 8 3 8;
+    -fx-cursor: hand;
+}
+
+.zvono:hover,
+.zvono:focused {
+    -fx-background-color: #f1f5f9;
+}
+
+.zvono-ikona {
+    -fx-fill: #475569;
+}
+
+.zvono-broj {
+    -fx-background-color: #dc2626;
+    -fx-background-radius: 9;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 1 5 1 5;
+    -fx-translate-x: 4;
+    -fx-translate-y: -4;
+}
+
+.obavijesti-panel {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+    -fx-spacing: 8;
+    -fx-translate-x: -16;
+    -fx-translate-y: 8;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.25), 16, 0, 0, 4);
+}
+
+.obavijesti-zaglavlje {
+    -fx-alignment: center-left;
+}
+
+.obavijesti-zatvori {
+    -fx-background-color: transparent;
+    -fx-text-fill: #64748b;
+    -fx-cursor: hand;
+}
+
+.obavijesti-scroll,
+.obavijesti-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.obavijest-stavka {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 6;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-color: #d97706;
+    -fx-padding: 8 10 8 10;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+
+.obavijest-stavka:hover,
+.obavijest-stavka:focused {
+    -fx-background-color: #e2e8f0;
+}
+
+.obavijest-stavka.obavijest-faktura {
+    -fx-border-color: #dc2626;
+}
+
+.obavijest-naslov {
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.obavijest-opis {
+    -fx-text-fill: #475569;
+    -fx-font-size: 12px;
+}

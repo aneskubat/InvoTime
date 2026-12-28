@@ -113,6 +113,7 @@ public class LoginController {
             stage.setTitle("InvoTime — " + korisnik.getPunoIme() + " (" + korisnik.getUlogaNaziv() + ")");
             stage.setScene(new Scene(root, 1200, 750));
             stage.centerOnScreen();
+            loader.<MainLayoutController>getController().prikaziObavijestiNakonPrijave();
         } catch (IOException e) {
             prikaziGresku("Prijava uspješna, ali nije moguće učitati glavni prozor aplikacije.");
             System.err.println("Greška pri učitavanju " + MAIN_VIEW_PATH + ": " + e.getMessage());
