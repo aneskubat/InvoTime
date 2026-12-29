@@ -71,17 +71,10 @@ public class KlijentDAO {
             return ps.executeUpdate() > 0;
         }
     }
+
     public boolean aktiviraj(int klijentId) throws SQLException {
-        String sql = """
-        UPDATE klijenti
-        SET aktivan = 1
-        WHERE klijent_id = ?
-        """;
-
-        try (Connection conn = DatabaseConnection
-                .getInstance().getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+        dozvola();
+        try (PreparedStatement ps = db().prepareStatement("UPDATE klijenti SET aktivan = TRUE WHERE klijent_id = ?")) {
             ps.setInt(1, klijentId);
             return ps.executeUpdate() > 0;
         }

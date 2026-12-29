@@ -19,8 +19,11 @@
       fx:controller="ba.unze.ptf.invotime.controller.NfcTerminalController"
       spacing="16.0" styleClass="nfc-terminal-root">
 
-    <!-- Gornja traka: sat, status USB NFC citaca i zvucna potvrda -->
+    <!-- Gornja traka: povratak na prijavu (kiosk mod), sat, status USB NFC citaca i zvucna potvrda -->
     <HBox spacing="12.0" alignment="CENTER_LEFT" styleClass="kartica, nfc-status-traka">
+        <Button fx:id="btnNazadNaPrijavu" text="← Nazad na prijavu"
+                onAction="#onNazadNaPrijavu" visible="false" managed="false"/>
+
         <VBox spacing="2.0">
             <Label fx:id="lblSat" text="00:00:00" styleClass="nfc-sat"/>
             <Label fx:id="lblDatum" text="—" styleClass="nfc-datum"/>

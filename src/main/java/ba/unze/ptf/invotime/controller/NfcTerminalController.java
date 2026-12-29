@@ -12,6 +12,7 @@ import ba.unze.ptf.invotime.security.Permisija;
 import ba.unze.ptf.invotime.service.NfcReaderService;
 import ba.unze.ptf.invotime.service.NfcTerminalService;
 import ba.unze.ptf.invotime.util.NfcZvukUtil;
+import ba.unze.ptf.invotime.util.SessionManager;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
@@ -20,6 +21,9 @@ import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -31,8 +35,10 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -46,6 +52,8 @@ import java.util.Locale;
  */
 public class NfcTerminalController implements AutoCloseable {
 
+    private static final String LOGIN_PUTANJA = "/view/login.fxml";
+
     private static final DateTimeFormatter SAT_FORMAT = DateTimeFormatter.ofPattern("HH:mm:ss");
     private static final DateTimeFormatter DATUM_FORMAT =
             DateTimeFormatter.ofPattern("EEEE, dd.MM.yyyy", Locale.forLanguageTag("bs-BA"));
@@ -55,6 +63,7 @@ public class NfcTerminalController implements AutoCloseable {
     private static final int BROJ_ZADNJIH_OCITANJA = 25;
     private static final Duration TRAJANJE_POTVRDE = Duration.seconds(7);
 
+    @FXML private Button btnNazadNaPrijavu;
     @FXML private Label lblSat;
     @FXML private Label lblDatum;
     @FXML private Label lblStatusCitaca;
@@ -94,6 +103,7 @@ public class NfcTerminalController implements AutoCloseable {
 
     @FXML
     private void initialize() {
+        podesiDugmeZaPovratak();
         podesiTabelu();
         podesiSimulaciju();
         pokreniSat();
@@ -111,6 +121,30 @@ public class NfcTerminalController implements AutoCloseable {
                 });
             }
         });
+    }
+
+    private void podesiDugmeZaPovratak() {
+        if (btnNazadNaPrijavu == null) {
+            return;
+        }
+        boolean kioskMod = SessionManager.getInstance().getPrijavljeniKorisnik() == null;
+        btnNazadNaPrijavu.setVisible(kioskMod);
+        btnNazadNaPrijavu.setManaged(kioskMod);
+    }
+
+    @FXML
+    private void onNazadNaPrijavu() {
+        close();
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource(LOGIN_PUTANJA));
+            Stage stage = (Stage) btnNazadNaPrijavu.getScene().getWindow();
+            stage.setOnHidden(null);
+            stage.setTitle("InvoTime — Prijava | M. S. COMPANY");
+            stage.setScene(new Scene(root, 860, 540));
+            stage.centerOnScreen();
+        } catch (IOException e) {
+            prikaziGresku("Greška pri povratku na ekran za prijavu.");
+        }
     }
 
     @FXML
