@@ -4,6 +4,9 @@ import ba.unze.ptf.invotime.model.Korisnik;
 import ba.unze.ptf.invotime.model.Zaposlenik;
 import ba.unze.ptf.invotime.util.SessionManager;
 import javafx.application.Platform;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -58,18 +61,61 @@ class ZaposleniciControllerFxTest {
             TableView<Zaposlenik> tabela = (TableView<Zaposlenik>) loader.getNamespace().get("tabela");
             TextField ime = (TextField) loader.getNamespace().get("ime");
 
-            tabela.getItems().setAll(zaposlenik(42, "Amir"));
+            izvor(tabela).setAll(zaposlenik(42, "Amir"));
             tabela.getSelectionModel().select(0);
             assertEquals("Amir", ime.getText(), "Odabir reda treba popuniti formu");
 
             // Isto sto radi dugme Osvjezi: tabela dobija nove objekte iz baze, odabir se gubi.
-            tabela.getItems().setAll(zaposlenik(42, "Amir"));
+            izvor(tabela).setAll(zaposlenik(42, "Amir"));
             assertNull(tabela.getSelectionModel().getSelectedItem());
             return ime.getText();
         });
 
         assertEquals("", imeNakonOsvjezavanja,
                 "Kad se odabir izgubi, forma mora biti prazna; inace Sacuvaj doda duplikat umjesto izmjene");
+    }
+
+    /** INV-20: filter ne smije prebaciti formu na susjednog radnika niti obrisati nesacuvan unos vidljivog. */
+    @Test
+    void filterCuvaVidljivOdabirAPonistavaSakriven() throws Exception {
+        Korisnik admin = new Korisnik();
+        admin.setUlogaNaziv("ADMIN");
+        admin.setAktivan(true);
+        admin.setZaposlenikAktivan(true);
+        SessionManager.getInstance().prijavi(admin);
+
+        naFxNiti(() -> {
+            FXMLLoader loader = new FXMLLoader(Ekran.class.getResource(Ekran.ZAPOSLENICI.getFxmlPutanja()));
+            loader.load();
+            @SuppressWarnings("unchecked")
+            TableView<Zaposlenik> tabela = (TableView<Zaposlenik>) loader.getNamespace().get("tabela");
+            TextField ime = (TextField) loader.getNamespace().get("ime");
+            TextField pretraga = (TextField) loader.getNamespace().get("pretraga");
+            izvor(tabela).setAll(zaposlenik(1, "Amir"), zaposlenik(2, "Emir"), zaposlenik(3, "Senad"));
+
+            tabela.getSelectionModel().select(1);
+            ime.setText("Emir (izmjena)");
+            pretraga.setText("emir");
+            assertEquals(1, tabela.getItems().size());
+            assertEquals(2, tabela.getSelectionModel().getSelectedItem().getZaposlenikId());
+            assertEquals(0, tabela.getSelectionModel().getSelectedIndex());
+            assertEquals("Emir (izmjena)", ime.getText(), "Nesacuvan unos ne smije nestati");
+
+            pretraga.setText("senad");
+            assertNull(tabela.getSelectionModel().getSelectedItem());
+            assertEquals("", ime.getText());
+
+            pretraga.clear();
+            assertEquals(3, tabela.getItems().size());
+            return null;
+        });
+    }
+
+    /** Izvorna lista ispod SortedList i FilteredList (INV-20). */
+    @SuppressWarnings("unchecked")
+    static <T> ObservableList<T> izvor(TableView<T> tabela) {
+        FilteredList<T> filtrirana = (FilteredList<T>) ((SortedList<T>) tabela.getItems()).getSource();
+        return (ObservableList<T>) filtrirana.getSource();
     }
 
     private static Zaposlenik zaposlenik(int id, String ime) {
@@ -84,9 +130,9 @@ class ZaposleniciControllerFxTest {
         return z;
     }
 
-    private interface FxAkcija<T> { T izvrsi() throws Exception; }
+    interface FxAkcija<T> { T izvrsi() throws Exception; }
 
-    private static <T> T naFxNiti(FxAkcija<T> akcija) throws Exception {
+    static <T> T naFxNiti(FxAkcija<T> akcija) throws Exception {
         CompletableFuture<T> rezultat = new CompletableFuture<>();
         Platform.runLater(() -> {
             try {

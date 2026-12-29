@@ -1,0 +1,303 @@
+/*
+ * InvoTime - tamna tema (INV-24).
+ * Ucitava se preko light-theme.css i mijenja samo boje; raspored i velicine su u light-theme.css.
+ * Nova klasa sa bojom u light-theme.css treba i svoju tamnu verziju ovdje.
+ */
+
+/* Osnovne boje iz kojih JavaFX izvodi dugmad, polja, tabele, liste, kalendare i dijaloge */
+.root {
+    -fx-base: #334155;
+    -fx-background: #0f172a;
+    -fx-control-inner-background: #1e293b;
+    -fx-control-inner-background-alt: #233044;
+    -fx-accent: #2563eb;
+    -fx-default-button: #2563eb;
+    -fx-focus-color: #3b82f6;
+    -fx-faint-focus-color: #3b82f633;
+    -fx-selection-bar-non-focused: #475569;
+    -fx-text-inner-color: #e2e8f0;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.text-input {
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.table-view,
+.list-view {
+    -fx-table-cell-border-color: #334155;
+}
+
+.dialog-pane,
+.dialog-pane > .button-bar > .container {
+    -fx-background-color: #1e293b;
+}
+
+.dialog-pane:header .header-panel {
+    -fx-background-color: #0f172a;
+}
+
+.dialog-pane .label {
+    -fx-text-fill: #e2e8f0;
+}
+
+/* Glavni prozor */
+.glavni-layout {
+    -fx-background-color: #0f172a;
+}
+
+.bocni-meni {
+    -fx-background-color: #0b1120;
+}
+
+.meni-dugme:hover {
+    -fx-background-color: #1e293b;
+}
+
+.meni-dugme.aktivan {
+    -fx-background-color: #2563eb;
+}
+
+.meni-sekcija-naslov {
+    -fx-text-fill: #94a3b8;
+}
+
+.zaglavlje {
+    -fx-background-color: #1e293b;
+    -fx-border-color: transparent transparent #334155 transparent;
+}
+
+.naslov-ekrana,
+.dashboard-naslov,
+.kartica-vrijednost,
+.crud-forma-naslov,
+.nfc-sat,
+.nfc-radnik-ime,
+.backup-kartica-naslov,
+.backup-status-tekst,
+.obavijest-naslov {
+    -fx-text-fill: #f1f5f9;
+}
+
+.dashboard-podnaslov,
+.nfc-detalji,
+.backup-opis,
+.obavijest-opis {
+    -fx-text-fill: #cbd5e1;
+}
+
+.poruka-u-izradi,
+.kartica-naslov,
+.crud-napomena,
+.nfc-datum,
+.obavijesti-zatvori {
+    -fx-text-fill: #94a3b8;
+}
+
+.kartica {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}
+
+.crud-poruka {
+    -fx-text-fill: #93c5fd;
+}
+
+.crud-zaglavlje {
+    -fx-background-color: #1e293b;
+}
+
+.poruka-uspjeh,
+.iznos-ukupno {
+    -fx-text-fill: #4ade80;
+}
+
+.poruka-greska,
+.tekst-opasno {
+    -fx-text-fill: #fca5a5;
+}
+
+/* Grafikoni */
+.chart-title,
+.axis-label {
+    -fx-text-fill: #f1f5f9;
+}
+
+.axis {
+    -fx-tick-label-fill: #cbd5e1;
+}
+
+.chart-plot-background {
+    -fx-background-color: #1e293b;
+}
+
+.chart-vertical-grid-lines,
+.chart-horizontal-grid-lines {
+    -fx-stroke: #334155;
+}
+
+.chart-legend {
+    -fx-background-color: #1e293b;
+}
+
+.chart-pie-label {
+    -fx-fill: #cbd5e1;
+}
+
+.chart {
+    CHART_COLOR_1: #60a5fa;
+    CHART_COLOR_2: #4ade80;
+    CHART_COLOR_3: #fbbf24;
+    CHART_COLOR_4: #f87171;
+    CHART_COLOR_5: #c084fc;
+    CHART_COLOR_6: #2dd4bf;
+}
+
+/* Evidencija radnog vremena */
+.na-poslu-brojac,
+.nfc-citac-bedz.citac-povezan,
+.nfc-stanje-checkin .nfc-akcija-bedz {
+    -fx-background-color: #14532d;
+    -fx-text-fill: #bbf7d0;
+}
+
+.table-row-cell.red-na-poslu {
+    -fx-background-color: #163326;
+}
+
+.table-row-cell.red-bez-odjave {
+    -fx-background-color: #3b2f14;
+}
+
+.table-cell.stanje-na-poslu,
+.table-cell.rezultat-checkin,
+.table-cell.backup-celija-uspjesno {
+    -fx-text-fill: #4ade80;
+}
+
+.table-cell.stanje-bez-odjave {
+    -fx-text-fill: #fbbf24;
+}
+
+.table-cell.rezultat-checkout {
+    -fx-text-fill: #93c5fd;
+}
+
+.table-cell.rezultat-odbijeno,
+.table-cell.backup-celija-neuspjesno {
+    -fx-text-fill: #fca5a5;
+}
+
+/* NFC terminal */
+.nfc-terminal-root {
+    -fx-background-color: #0f172a;
+}
+
+.nfc-citac-bedz.citac-fallback,
+.nfc-upozorenje {
+    -fx-background-color: #451a03;
+    -fx-text-fill: #fde68a;
+}
+
+.nfc-stanje-idle {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+}
+
+.nfc-stanje-checkin,
+.backup-status-uspjeh {
+    -fx-background-color: #163326;
+    -fx-border-color: #22c55e;
+}
+
+.nfc-stanje-checkout,
+.backup-status-info {
+    -fx-background-color: #172a4a;
+    -fx-border-color: #3b82f6;
+}
+
+.nfc-stanje-odbijeno,
+.backup-status-greska {
+    -fx-background-color: #3f1d1d;
+    -fx-border-color: #ef4444;
+}
+
+.nfc-akcija-bedz {
+    -fx-background-color: #334155;
+    -fx-text-fill: #e2e8f0;
+}
+
+.nfc-stanje-checkout .nfc-akcija-bedz {
+    -fx-background-color: #1e3a8a;
+    -fx-text-fill: #dbeafe;
+}
+
+.nfc-stanje-odbijeno .nfc-akcija-bedz {
+    -fx-background-color: #7f1d1d;
+    -fx-text-fill: #fee2e2;
+}
+
+.nfc-trajanje {
+    -fx-text-fill: #93c5fd;
+}
+
+/* Obavijesti (INV-22) */
+.zvono:hover,
+.zvono:focused {
+    -fx-background-color: #334155;
+}
+
+.zvono-ikona {
+    -fx-fill: #cbd5e1;
+}
+
+.obavijesti-panel {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+}
+
+.obavijest-stavka {
+    -fx-background-color: #0f172a;
+}
+
+.obavijest-stavka:hover,
+.obavijest-stavka:focused {
+    -fx-background-color: #334155;
+}
+
+/* Prijava: login.css je vezan za sam ekran, pa ".root" daje ovim pravilima prednost */
+.root.login-root {
+    -fx-background-color: #0f172a;
+}
+
+.root .form-panel {
+    -fx-background-color: #1e293b;
+}
+
+.root .form-title {
+    -fx-text-fill: #f1f5f9;
+}
+
+.root .form-subtitle,
+.root .divider-text {
+    -fx-text-fill: #94a3b8;
+}
+
+.root .field-label {
+    -fx-text-fill: #cbd5e1;
+}
+
+.root .text-input-field {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #475569;
+    -fx-text-fill: #f1f5f9;
+}
+
+.root .text-input-field:focused {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #3b82f6;
+}
+
+.root .error-label {
+    -fx-text-fill: #fca5a5;
+}

@@ -5,6 +5,7 @@ import ba.unze.ptf.invotime.dao.ArtikalDAO;
 import ba.unze.ptf.invotime.model.Artikal;
 import ba.unze.ptf.invotime.security.AuthorizationService;
 import ba.unze.ptf.invotime.security.Permisija;
+import ba.unze.ptf.invotime.util.TabelaFilter;
 import ba.unze.ptf.invotime.util.ValidationUtil;
 
 import javafx.beans.property.SimpleStringProperty;
@@ -16,7 +17,6 @@ import javafx.scene.control.*;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.util.Locale;
 
 public class ArtikliController {
 
@@ -31,12 +31,14 @@ public class ArtikliController {
     @FXML private TableColumn<Artikal, String> colSifra;
     @FXML private TableColumn<Artikal, String> colNaziv;
     @FXML private TableColumn<Artikal, String> colTip;
-    @FXML private TableColumn<Artikal, String> colCijena;
-    @FXML private TableColumn<Artikal, String> colPdv;
+    @FXML private TableColumn<Artikal, BigDecimal> colCijena;
+    @FXML private TableColumn<Artikal, BigDecimal> colPdv;
     @FXML private TableColumn<Artikal, String> colStatus;
     @FXML private Button btnAktivnost;
 
     @FXML private TextField txtPretraga;
+    @FXML private ComboBox<String> cmbFilterTip;
+    @FXML private ComboBox<String> cmbFilterStatus;
     @FXML private TextField txtSifra;
     @FXML private TextField txtNaziv;
     @FXML private TextField txtJedinica;
@@ -64,15 +66,8 @@ public class ArtikliController {
         colTip.setCellValueFactory(c ->
                 new SimpleStringProperty(c.getValue().getTip()));
 
-        colCijena.setCellValueFactory(c ->
-                new SimpleStringProperty(
-                        c.getValue().getCijenaBezPdv().toPlainString()
-                ));
-
-        colPdv.setCellValueFactory(c ->
-                new SimpleStringProperty(
-                        c.getValue().getPdvStopa().toPlainString()
-                ));
+        TabelaFilter.kolona(colCijena, Artikal::getCijenaBezPdv, c -> c == null ? "" : c.toPlainString());
+        TabelaFilter.kolona(colPdv, Artikal::getPdvStopa, p -> p == null ? "" : p.toPlainString());
 
         colStatus.setCellValueFactory(c ->
                 new SimpleStringProperty(
@@ -80,19 +75,22 @@ public class ArtikliController {
                                 ? "Aktivan" : "Neaktivan"
                 ));
 
-        filtrirani = new FilteredList<>(artikli, a -> true);
-        tabelaArtikala.setItems(filtrirani);
+        cmbFilterTip.getItems().setAll(TabelaFilter.SVI_TIPOVI, "PROIZVOD", "USLUGA");
+        cmbFilterTip.setValue(TabelaFilter.SVI_TIPOVI);
+        cmbFilterStatus.getItems().setAll(
+                TabelaFilter.SVI_STATUSI, TabelaFilter.AKTIVAN, TabelaFilter.NEAKTIVAN);
+        cmbFilterStatus.setValue(TabelaFilter.SVI_STATUSI);
 
-        txtPretraga.textProperty().addListener(
-                (obs, stara, nova) -> filtriraj(nova)
-        );
+        filtrirani = TabelaFilter.povezi(tabelaArtikala, artikli);
+
+        txtPretraga.textProperty().addListener((obs, stara, nova) -> filtriraj());
+        cmbFilterTip.valueProperty().addListener((obs, stara, nova) -> filtriraj());
+        cmbFilterStatus.valueProperty().addListener((obs, stara, nova) -> filtriraj());
 
         // Dugme je isključeno dok artikal nije odabran
         btnAktivnost.setDisable(true);
 
-        tabelaArtikala.getSelectionModel()
-                .selectedItemProperty()
-                .addListener((obs, stari, novi) -> {
+        TabelaFilter.naOdabir(tabelaArtikala, novi -> {
 
                     if (novi != null) {
                         popuniFormu(novi);
@@ -115,22 +113,27 @@ public class ArtikliController {
     }
 
 
-    private void filtriraj(String unos) {
-        String tekst = unos == null
-                ? "" : unos.trim().toLowerCase(Locale.ROOT);
+    private void filtriraj() {
+        String upit = txtPretraga.getText();
+        String tip = cmbFilterTip.getValue();
+        String status = cmbFilterStatus.getValue();
 
-        filtrirani.setPredicate(a ->
-                tekst.isEmpty()
-                        || sadrzi(a.getSifra(), tekst)
-                        || sadrzi(a.getNaziv(), tekst)
-                        || sadrzi(a.getTip(), tekst)
-                        || sadrzi(a.getOpis(), tekst)
-        );
+        TabelaFilter.primijeni(tabelaArtikala, filtrirani,
+                a -> odgovara(a, upit, tip, status));
     }
 
-    private boolean sadrzi(String vrijednost, String tekst) {
-        return vrijednost != null
-                && vrijednost.toLowerCase(Locale.ROOT).contains(tekst);
+    static boolean odgovara(Artikal a, String upit, String tip, String status) {
+        return TabelaFilter.izbor(tip, a.getTip())
+                && TabelaFilter.izbor(status, TabelaFilter.aktivnost(a.isAktivan()))
+                && TabelaFilter.tekst(upit,
+                        a.getSifra(), a.getNaziv(), a.getTip(), a.getOpis());
+    }
+
+    @FXML
+    private void ponistiFiltere() {
+        txtPretraga.clear();
+        cmbFilterTip.setValue(TabelaFilter.SVI_TIPOVI);
+        cmbFilterStatus.setValue(TabelaFilter.SVI_STATUSI);
     }
 
     @FXML
@@ -356,12 +359,16 @@ public class ArtikliController {
     }
 
     private void prikaziPoruku(String poruka) {
-        lblPoruka.setStyle("-fx-text-fill: #15803d;");
-        lblPoruka.setText(poruka);
+        prikazi(poruka, "poruka-uspjeh");
     }
 
     private void prikaziGresku(String poruka) {
-        lblPoruka.setStyle("-fx-text-fill: #b91c1c;");
-        lblPoruka.setText("Greška: " + poruka);
+        prikazi("Greška: " + poruka, "poruka-greska");
+    }
+
+    private void prikazi(String tekst, String stil) {
+        lblPoruka.getStyleClass().removeAll("poruka-uspjeh", "poruka-greska");
+        lblPoruka.getStyleClass().add(stil);
+        lblPoruka.setText(tekst);
     }
 }

@@ -1,5 +1,6 @@
 package ba.unze.ptf.invotime;
 
+import ba.unze.ptf.invotime.util.TemaManager;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -11,6 +12,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+        TemaManager.getInstance().pokreni();
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("/view/login.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 860, 540);
         stage.setTitle("InvoTime — Prijava | M. S. COMPANY");

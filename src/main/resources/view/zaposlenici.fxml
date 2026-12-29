@@ -3,10 +3,18 @@
 <?import javafx.scene.layout.*?>
 <BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="ba.unze.ptf.invotime.controller.ZaposleniciController">
     <top>
-        <HBox styleClass="crud-traka">
-            <Label text="Unos, izmjena i deaktivacija radnika po odjelima" styleClass="crud-napomena" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-            <Button text="Osvježi" onAction="#osvjezi"/>
-        </HBox>
+        <VBox styleClass="smjene-zaglavlje">
+            <HBox styleClass="crud-traka">
+                <Label text="Unos, izmjena i deaktivacija radnika po odjelima" styleClass="crud-napomena" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="Osvježi" onAction="#osvjezi"/>
+            </HBox>
+            <HBox styleClass="crud-traka">
+                <TextField fx:id="pretraga" promptText="Ime, prezime, pozicija, odjel, e-mail ili NFC UID" HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="filterOdjel" promptText="Svi odjeli" prefWidth="170"/>
+                <ComboBox fx:id="filterStatus" prefWidth="130"/>
+                <Button text="Poništi filtere" onAction="#ponistiFiltere"/>
+            </HBox>
+        </VBox>
     </top>
     <center>
         <TableView fx:id="tabela" prefHeight="330">
@@ -20,6 +28,7 @@
                 <TableColumn fx:id="colNfcUid" text="NFC UID" prefWidth="130"/>
                 <TableColumn fx:id="colStatus" text="Status" prefWidth="85"/>
             </columns>
+            <placeholder><Label text="Nema zaposlenika za odabrane filtere."/></placeholder>
         </TableView>
     </center>
     <bottom>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- INV-23: Backup i restore MySQL baze podataka (samo ADMIN) -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ba.unze.ptf.invotime.controller.BackupRestoreController"
+      spacing="16.0" styleClass="backup-root">
+
+    <!-- Kartice za Backup i Restore operacije -->
+    <HBox spacing="16.0">
+        <!-- Backup kartica -->
+        <VBox spacing="10.0" styleClass="kartica, backup-kartica" HBox.hgrow="ALWAYS">
+            <Label text="Kreiranje sigurnosne kopije (Backup)" styleClass="backup-kartica-naslov"/>
+            <Label text="Izvozi kompletnu strukturu i sve podatke MySQL baze u .sql datoteku na lokaciju koju odaberete."
+                   styleClass="backup-opis" wrapText="true"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button fx:id="btnKreirajBackup" text="Kreiraj Backup (.sql)..."
+                    onAction="#onKreirajBackup" styleClass="nfc-primarno-dugme"/>
+        </VBox>
+
+        <!-- Restore kartica -->
+        <VBox spacing="10.0" styleClass="kartica, backup-kartica" HBox.hgrow="ALWAYS">
+            <Label text="Oporavak baze podataka (Restore)" styleClass="backup-kartica-naslov"/>
+            <Label text="Vraća podatke iz postojeće .sql sigurnosne kopije. Postojeći podaci u bazi bit će zamijenjeni nakon obavezne potvrde."
+                   styleClass="backup-opis" wrapText="true"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button fx:id="btnPokreniRestore" text="Oporavi bazu iz .sql fajla..."
+                    onAction="#onPokreniRestore" styleClass="backup-opasno-dugme"/>
+        </VBox>
+    </HBox>
+
+    <!-- Statusna poruka operacije (uspjeh / greska / u toku) -->
+    <HBox fx:id="panelStatus" spacing="10.0" alignment="CENTER_LEFT"
+          styleClass="backup-status, backup-status-info" visible="false" managed="false">
+        <ProgressIndicator fx:id="indikatorNapretka" prefWidth="22.0" prefHeight="22.0"
+                           visible="false" managed="false"/>
+        <Label fx:id="lblStatusPoruka" text="" styleClass="backup-status-tekst" wrapText="true"
+               HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <!-- Istorija Backup / Restore operacija (backup_evidencija) -->
+    <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <Label text="Evidencija sigurnosnih kopija i oporavaka" styleClass="crud-forma-naslov"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnOsvjezi" text="Osvježi" onAction="#onOsvjezi"/>
+        </HBox>
+
+        <TableView fx:id="tabelaEvidencije" VBox.vgrow="ALWAYS" prefHeight="280.0">
+            <columns>
+                <TableColumn fx:id="colDatum" text="Datum i vrijeme" prefWidth="155.0"/>
+                <TableColumn fx:id="colTip" text="Operacija" prefWidth="105.0"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="110.0"/>
+                <TableColumn fx:id="colDatoteka" text="Naziv datoteke" prefWidth="230.0"/>
+                <TableColumn fx:id="colKorisnik" text="Administrator" prefWidth="130.0"/>
+                <TableColumn fx:id="colDetalji" text="Detalji" prefWidth="320.0"/>
+            </columns>
+            <placeholder>
+                <Label text="Još nema evidentiranih Backup ili Restore operacija."/>
+            </placeholder>
+        </TableView>
+    </VBox>
+</VBox>

@@ -13,6 +13,7 @@ public enum Ekran {
 
     // MOJ PROFIL
     DASHBOARD("Dashboard", "/view/dashboard.fxml", null, "INV-10"),
+    NFC_TERMINAL("NFC Terminal", "/view/nfc-terminal.fxml", Permisija.NFC_TERMINAL_PRISTUP, "INV-17"),
     MOJE_SMJENE("Moje smjene", "/view/moje-smjene.fxml", Permisija.PREGLED_VLASTITIH_SMJENA, null),
     POSTAVKE("Postavke", "/view/postavke.fxml", Permisija.UPRAVLJANJE_VLASTITIM_POSTAVKAMA, "INV-24"),
 

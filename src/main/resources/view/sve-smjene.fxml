@@ -10,6 +10,11 @@
                        HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
                 <Button text="Osvježi" onAction="#osvjezi"/>
             </HBox>
+            <HBox styleClass="crud-traka">
+                <TextField fx:id="pretraga" promptText="Brza pretraga: radnik, odjel, stanje, status ili datum"
+                           HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="filterStatus" prefWidth="140"/>
+            </HBox>
             <FlowPane styleClass="smjene-filteri">
                 <Label text="Od"/>
                 <DatePicker fx:id="datumOd" prefWidth="130"/>
